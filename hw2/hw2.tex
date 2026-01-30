@@ -1,0 +1,97 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+% The command below writes your name and assignment number in the top right
+% Replace ++your name++ with (surprise!) your name, and ++hw++ with the
+% number of the assignment
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\pagestyle{fancy}
+\cfoot{}
+\lhead{\bf Kalyan Cherukuri}
+\rhead{\bf
+Theory of Analysis \\
+Assignment 2}
+% The command below defines a new command for introducing a new problem
+% or solution. Use it when writing out future assignments
+\newcommand{\announce}[1]
+{\vspace\baselineskip{\parindent0in {\bf #1}}}
+\begin{document}
+\announce{Problem 1:} Prove the following identities:
+\begin{enumerate}[label=(\alph*)]
+\item $(A \cup B) \cap (A \cup C) = A \cup (B \cap C)$. 
+\item $A \cap (B - C) = (A \cap B) - (A \cap C)$.
+\item $(A - B) \cup B = A \Leftrightarrow B \subseteq A$.
+\end{enumerate}
+
+\announce{Solution 1:}
+\begin{enumerate}
+    \item ($\subseteq$) Sample a $x \in (A \cup B) \cap (A \cup C)$. Then we know definitively that $x \in (A \cup B) \text{ and } x \in (A \cup C)$. From here, we have two cases, either $x \in A$ or $x \notin A$. Firstly, if $x \in A$ then by definition the right hand side is satisfied ($x \in A \cup (B \cap C)$). If $x \notin A$, then to satisfy $x \in (A \cup B)$, $x$ must be in $B$. Subsequently, the condition $x \in (A \cup C)$ tells us that we must have $x \in C$. Since we have $x \in B$ and $x \in C$, we have by definition $x \in B \cap C$. This directly satisfies the right-hand side's union. ($\supseteq$) Sample a $x \in A \cup (B \cap C)$. Then we know by definition, $x \in A$ or $x \in (B \cap C)$. If $x \in A$ then $x$ must be in $A \cup B$ and $A \cup C$, thereby sufficing. If $x \in (B \cap C)$ then $x \in B$ and $x \in C$. With these it is easy to see that $x \in A \cup B$ and $x \in A \cup C$, thereby proving that $x$ is in their intersection. We have proved both sides, where the left-hand side is a subset of the right-hand side and the right-hand side is a subset of the left-hand side, so they must be equivalent.
+    \item ($\subseteq$) Sample an $x \in A \cap (B-C)$. By definition, $x \in A$ and $x \in (B-C)$. The latter informs us that $x \in B$, but more importantly that $x \notin C$. Since $x \in A$ and $x \in B$ that means $x \in A \cap B$. Meanwhile, since $x \in A$ and $x \notin C$, that means that $x \notin A \cap C$. This is equivalent to $x \in (A \cap B) - (A \cap C).$ ($\supseteq$) Sample an $x \in (A \cap B) - (A \cap C)$. By definition, $x \in (A \cap B)$ and $x \notin (A \cap C)$. From the first statement, $x \in (A \cap B)$, this tells us that $x \in A$ and $x \in B$. Because $x \in A$ the only way to satisfy $x \notin (A \cap C)$, is if $x \notin C$. So we know that $x \in B$ and $x \notin C$, so $x \in (B-C)$, combining with $x \in A$, we get $x \in A \cap (B-C)$ by definition. We have proved both sides, where the left-hand side is a subset of the right-hand side and the right-hand side is a subset of the left-hand side, so they must be equivalent.
+    \item Looking at the expression, $(A-B) \cup B$ tells us that all of the elements solely in $A$ and not $B$ will be in a union with all of the elements in $B$. This suffices for all of the elements in $B$ lost with $A-B$. So $(A-B) \cup B = A \cup B$. Let's look at both directions of the identity ($\Rightarrow$ first). So this means we assume $(A-B) \cup B = A$. This becomes $A \cup B = A$. Note that $A \subseteq A \cup B$ is true by definition. So we need to consider $A \cup B \subseteq A$. This means in the union $B$ introduces no new elements to $A$, indicating that $B \subseteq A$. Next, we do the other direction ($\Leftarrow$), so we assume that $B \subseteq A$ and we must prove that $(A-B) \cup B = A$. From the earlier simplification, $(A-B) \cup B = A \cup B = A$. By definition, that $B \subseteq A$, then we know that we are simply doing a union of $A$ with some elements of itself, so it is simply $A$. This completes the proof.
+\end{enumerate}
+
+\announce{Problem 2:} Let $f:S \to T$ be a function, and $A$ and $B$ arbitrary
+subsets of $S$. Prove:
+\begin{enumerate}[label=(\alph*)]
+\item $f(A \cup B) = f(A) \cup f(B)$.
+\item $f(A \cap B) \subseteq f(A) \cap f(B)$ and give an example where they are not
+equal.
+\end{enumerate}
+
+\announce{Solution 2:}
+\begin{enumerate}
+    \item Let $x \in A \cup B$, so $f(x) \in f(A) \cup f(B).$  Let's observe what happens when $x \in A$, then that means that $f(x) \in f(A)$, similarly when $x \in B$, $f(x) \in f(B)$. Therefore, $f(x) \in f(A) \cup f(B).$ If $x \in f(A) \cup f(B)$ instead, then either $x \in f(A)$ or $x \in f(B)$. In the first case, that tells us the existence of some $a \in A$, such that $x = f(a)$. The second case, similarly, tells us that for $b \in B$, $x = f(b)$. In either case, there is some element $a$ or $b$ such that it lies in $A \cup B$. Thus $x \in f(A \cup B).$ And each set is a subset of the other one, so the proof is complete.
+    \item Let $x \in A \cap B$, so $f(x) \in f(A \cap B) \subseteq f(A) \cap f(B)$. This must be true because some $x \in A \cap B$, so $x \in A$ and $x \in B$. So $x$ must be some value in $A$ and $B$, meanwhile $f(A) \cap f(B)$. Therefore, $f(x) \in f(A) \text{ and } f(x) \in f(B)$, implying $f(x) \in f(A) \cap f(B)$. The clear example why they're not equal is $x^2$. Let $f(x) = x^2$. Let $A = [0, \infty), \text{ while } B = (-\infty,0].$ Then the intersection includes 0. However, $f(A) \cap f(B) = [0, \infty)$, implying that the intersection is $[0, \infty)$.
+
+\end{enumerate}
+\announce{Problem 3:} Let $f:S \to T$ be a function. If $Y \subseteq T$ we define
+the {\em inverse image} of $Y$ to be $f^{-1}(Y) = \{x \in S : f(x) \in Y\}$.
+Prove:
+\begin{enumerate}[label=(\alph*)]
+\item $f(f^{-1}(Y)) \subseteq Y$.
+\item if $X \subseteq S$ then $X \subseteq f^{-1}(f(X))$ and give an example where
+they are not equal.
+\item $f^{-1}(Y_1 \cup Y_2) = f^{-1}(Y_1) \cup f^{-1}(Y_2)$.
+\item $f^{-1}(Y_1 \cap Y_2) = f^{-1}(Y_1) \cap f^{-1}(Y_2)$.
+\item $f^{-1}(T - Y) = S - f^{-1}(Y)$.
+\end{enumerate}
+
+\announce{Solution 3:}
+\begin{enumerate}
+    \item Sample a $y \in f(f^{-1}(Y))$ then $y = f(x)$ for some value of $x$ that satisfies $f(x) \in Y$. Thus $y = f(x) \in Y$ and verifies the statement.
+    \item Sample a $x \in X$ then $f(x) \in f(X)$ by definition. So $x\in f^{-1}(f(X))$. Thus, $X \subseteq f^{-1}(f(X))$. Define some function such that $f : \{6,7\} \to \{a\}$, where $f(6)=f(7)=a.$ Sample $X = \{6\}$, so $f(X) = \{a\}$ while $f^{-1}(f(X)) = \{6,7\}$, so $X \subsetneq f^{-1}(f(X))$. Really, any function that isn't injective satisfies this.
+    \item Sample an $x \in f^{-1}(Y_1 \cup Y_2)$. This means by the definition of the function that $f(x) \in Y_1 \cup Y_2$. This means that $f(x) \in Y_1$ or $f(x) \in Y_2$. If $f(x) \in Y_1$ then $x \in f^{-1}(Y_1)$. If $f(x) \in Y_2$ then $x \in f^{-1}(Y_2)$. This means via combining that $x \in f^{-1}(Y_1) \cup f^{-1}(Y_2)$. For the other side, sample an $x \in f^{-1}(Y_1) \cup f^{-1}(Y_2)$. By definition this means that $x \in f^{-1}(Y_1)$ or $x \in f^{-1}(Y_2)$. If $x \in f^{-1}(Y_1)$ then $f(x) \in Y_1$. If $x \in f^{-1}(Y_2)$ then $f(x) \in Y_2$. So $f(x) \in Y_1 \cup Y_2$, and $x \in f^{-1}(Y_1 \cup Y_2).$ Thus, $f^{-1}(Y_1 \cup Y_2) = f^{-1}(Y_1) \cup f^{-1}(Y_2)$.
+    \item ($\subseteq$) Sample a $x \in f^{-1}(Y_1 \cap Y_2)$. Then by applying the function on both sides, $f(x) \in Y_1 \cap Y_2$. This means that $f(x) \in Y_1$ and $f(x) \in Y_2$. Applying the inverse yields $x \in f^{-1}(Y_1)$ and $x \in f^{-1}(Y_2)$. Combining, yields $x \in f^{-1}(Y_1) \cap f^{-1}(Y_2)$. ($\supseteq$) Sample a $x \in f^{-1}(Y_1) \cap f^{-1}(Y_2)$. By definitions, $x \in f^{-1}(Y_1)$ and $x \in f^{-1}(Y_2).$ This means that $f(x) \in Y_1$ and $f(x) \in Y_2$, so $f(x) \in Y_1 \cap Y_2,$ thus $x \in f^{-1}(Y_1 \cap Y_2).$ This proves both sides, thus reaching equality.
+    \item ($\subseteq$) Sample a $x \in f^{-1}(T-Y).$ By definitions, this means that $f(x) \in T-Y$, so $f(x) \in T$ and $f(x) \notin Y$ and $x \notin f^{-1}(Y)$. Since we have $f(x) \in T$, that means that based on the function's definition $x$ is in the domain, so $x \in S$. Thus, $x \in S - f^{-1}(Y)$. ($\supseteq$) Sample a $x \in S-f^{-1}(Y)$. By definition, this means that $x \in S$ and $x \notin f^{-1}(Y)$. The latter also tells us that $f(x) \notin Y$. Since $x \in S$, by the function's definition in the problem statement, $f(x) \in T$. Thus, $f(x) \in T - Y$, so $x \in f^{-1}(T-Y)$.
+\end{enumerate}
+
+\announce{Problem 4:} If $S$ is any infinite set, prove that $S$ contains a
+countably infinite subset. (Thus, no infinite set can be ``smaller'' than a
+countably infinite set.) Hint: choose any element $a_1$ of $S$ and then consider
+$S - \{a_1\}$.
+
+\announce{Solution 4:} Construct some sequence of distinct elements taken from $S$. Pick any such element $a_i \in S$. Consider $S - a_i$. Since $S$ is said to be an infinite set, and we've only removed one element ($a_i$), $S - a_i$ must be infinite. If it were not, then $S$ would've had to have been finite. We continue iterating, picking the next $a_2 \in S-a_1$. Continuing this process, we extract distinct elements $a_1, a_2, \dots,a_n$, yet $S - a_1, a_2, \dots,a_n$ must still be infinite. If we removed a finite number of elements from an infinite set, there must remain an infinite set. Meaning, we are always allowed to select another $a_{n+1}$ from $S - a_1 - a_2 \dots-a_n$. This process gives us a sequence of resulting $a_i$ elements extracted from $S$, which is now a countably infinite subset (consider if we repeat this process infinitely many times).
+
+
+\announce{Problem 5:} Prove that any infinite set is similar to a proper subset of itself. (This fact is actually usually used as the definition of infinite.)
+
+\announce{Solution 5:} Let $S$ be an infinite set (perhaps from the prior problem). By the proof in solution 4, we determined that $S$ contains a countably infinite subset, $\{a_1, a_2, \dots,a_n\}$. 
+Consider a function $f : S \to S - \{a_1\}$
+by
+\[
+f(x) =
+\begin{cases}
+a_{n+1}, & \text{if } x = a_n \text{ for some } n \in \mathbb{N},\\
+x, & \text{if } x \notin \{a_1,a_2,a_3,\dots\}.
+\end{cases}
+\]
+
+Note: $\{a_1, a_2, \dots,a_n\}$ is a set of all distinct numbers. Thus, $f$ is a bijection from $S$ to the proper subset that is $S - \{a_1\}$. This means that $S \sim S-\{a_1\}$.
+
+\announce{Problem 6:} Let $S$ be the set of all real-valued functions of a real variable. That is, $S$ is the set of all functions from ${\bf R}$ to itself. Prove that ${\bf R}$ and $S$ are {\em not} similar. Hint: Let $F$ be any function from ${\bf R}$ to $S$. For each real number $a$, let $g_a(x) = F(a)$. So each real number determines a function $g_a(x)$. Now consider the function given by $h(x) = 1 + g_x(x)$.
+
+\announce{Solution 6:} Using $F$ as defined in the hint, we will show its lack of surjectivity, which then means that it cannot be a bijection. Consider the function $h(x) = 1 + g_x(x)$, as the hint describes it. This function $h \in S$ since it maps all real numbers to real numbers ($\bf{R} \to \bf{R}$). We claim that $h$ is not in the image of the function $F$. Consider some arbitrary real number $a$. Such that $h = F(a)$ for that real. Suppose that $h = g_a$, evaluating with $x = a$, and the previously defined equation relating $h$ and $g$. This yields: $h(a) = 1+g_a(a) = 1+h(a)$. Clearly this is an impossibility as $h(a) \neq 1+h(a).$ This means that $h$ isn't an element in the image of $F$, meaning that $F$ isn't surjective (onto). Since we treated the function $F$ as some arbitrary function, that means that no function exists from $\bf{R}$ to $S$ that is a bijection. Meaning $\bf{R}$ and $S$ aren't similar.
+
+\end{document}
