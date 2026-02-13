@@ -1,0 +1,49 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+% The command below writes your name and assignment number in the top margin
+% Replace ++your name++ with (surprise!) your name, and ++hw++ with the
+% number of the assignment
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\cfoot{}
+\lhead{\bf Kalyan Cherukuri}
+\chead{\bf Assignment 1}
+\rhead{\bf Page: \thepage}
+% The command below defines a new command for introducing a new problem
+% or solution. Use it when writing out future assignments
+\newcommand{\announce}[1]
+{\vspace\baselineskip{\parindent0in {\bf #1}}}
+ \begin{document}
+ Your first assignment will be to reproduce this page using the \LaTeX\ typesetting system. Note that in order to get this fancy logo you have to type ``LaTeX'' (with that capitalization) surrounded on each side by a backslash. The raw text of this document is available on the course web page so that you don’t have to retype everything. It even shows you how to type quotation marks correctly. But you will have to go through the text to make changes, like \emph{emphasizing} some of the text. Or making the \LaTeX\ logo.
+
+You will have to figure out how to format the mathematics yourself. Don’t forget to use inline math mode for short inline formulas like \(x + 3\). Use displayed math mode for big important equations, like the following:
+\[
+\sum_{n=0}^{8} \sin(n\pi/4) = 0.
+\]
+Proper mathematical writing include a period at the end of a formula when it ends a sentence. Also, please note that the previous equation was not the end of a paragraph, so make sure to type correctly so that \LaTeX\ doesn’t start a new paragraph and indent the line!
+
+In addition to entering your name and the homework number into this template, the template also defines a new command \textbf{announce} that skips a line, and uses the argument to announce what is coming next. It is used in the following example: 
+
+\announce{Problem 1: }Give the limit definition for \(f'(x)\).
+
+\announce{Solution 1:}
+\[
+\lim_{h \to 0} \frac{f(x+h) - f(x)}{h}.
+\]
+
+Note that the limit is like a typical mathematical function such as sine, that should not be in italics! \LaTeX\ does happen to be smart enough to know that a subscript on a limit goes \emph{under} it when displayed.
+
+There is only one problem with the \textbf{announce} command, in that it doesn’t leave a blank line after the announcement, so if you want to set things off you will have to learn how to make extra vertical space. You don’t need to do it now, but perhaps the definition of the \textbf{announce} command in the preamble will help you.
+
+Here are a few more equations to typeset, to make sure you have the main ideas: \(\sin^2(x) + \cos^2(x) = 1\), the average of \(a\), \(b\), and \(c\) is \(\frac{a+b+c}{3}\) but their geometric mean is \((abc)^{1/3}\). Bonus if you can figure out how to write that as \(\sqrt[3]{abc}\).
+
+The Maclaurin series for \(e^x\) is
+\[
+\sum_{n=0}^{\infty} \frac{x^n}{n!}.
+\]
+
+This time a new paragraph did start after the displayed equation.
+
+Make sure that your file compiles correctly and then e-mail me your raw \LaTeX\ file at fogel@imsa.edu.
+
+\end{document}
