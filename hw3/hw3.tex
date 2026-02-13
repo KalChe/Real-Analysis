@@ -1,0 +1,95 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+% The command below writes your name and assignment number in the top right
+% Replace ++your name++ with (surprise!) your name, and ++hw++ with the
+% number of the assignment
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\pagestyle{fancy}
+\cfoot{}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+
+\lhead{\bf Kalyan Cherukuri}
+\rhead{\bf
+Theory of Analysis \\
+Assignment 3}
+% The command below defines a new command for introducing a new problem
+% or solution. Use it when writing out future assignments
+\newcommand{\announce}[1]
+{\vspace\baselineskip{\parindent0in {\bf #1}}}
+\begin{document}
+\announce{Problem 1:} Let $S$ be an ordered set. Let $A \subset S$ be a nonempty
+subset that is bounded above. Suppose $\sup(A)$ exists and $\sup(A) \not\in A$.
+Show that $A$ contains a countably infinite subset.
+
+\announce{Solution 1:} We claim that $A$ has no maximal element. If $a \in A$ were the maximal element then $a$ would have to subsequently be an upper bound. Hence $s \le a$ ($s = \sup A$). Since $a \in A$, we also have $a\le s$, thus $a = s$, contradicting $s \notin A.$ So, because $A$ doesn't have a maximal element we can construct an infinite strictly increasing sequence from $A$. Choose some $a_1 \in A$. By the claim there exists $a_2 \in A$ such that $a_2 > a_1$. By iterating, and selecting some $a_n \in A$, there must exist a $a_{n+1} \in A$, where $a_{n+1} > a_n$. This produces a countably infinite subset of $A$. \qed
+
+\announce{Problem 2:} Let $S$ be a set of real numbers with supremum $s$, and let
+$k$ be a positive real number. Define $kS = \{kx:x\in S\}$, that is, the set
+obtained by multiplying each element of $S$ by $k$. Prove that $kS$ has supremum
+$ks$.
+
+\announce{Solution 2:} $ks$ is an upper bound for $kS$, so for every $x \in S$, we must have $x \le s$, so $kx \le ks$. Secondly, if $u$ is any upper bound of $kS$, then $\frac{u}{k}$ is an upper bound of $S$. This is because for every such $x \in S$, there is a $kx \le u$ and $x \le \frac{u}{k}$. Because $s = \sup S$ is the least upper bound of $S$, we get $s \le \frac{u}{k}$. Thus, $ks \le u$. This shows that $ks$ must be the least upper bound of $ks$ ($\sup kS = ks$). \qed
+
+\announce{Problem 3:} Given a real number $y$, define a subset $Q_y$ of the
+rational numbers as $Q_y = \{q \in \mbox{\bf Q} : q < y\}$. That is, $Q_y$ is the
+set of rational numbers strictly less than real number $y$ (which might itself be
+rational or irrational. Consider $Q_y$ to be a subset of $\mbox{\bf R}$.
+\renewcommand{\theenumi}{(\alph{enumi})}
+\begin{enumerate}
+\item In {\bf R} show that $\sup(Q_y) = y$.
+\item Let $A$ be a subset of rationals that is bounded above, that whenever $x \in
+A$ and $t < x$ then $t\in A$, and $A$ does not contain its supremum.
+Such a set $A$ is called a \emph{Dedekind cut}. Show that, for every Dedekind cut
+$A$, there is a rational number $y$ such that $A = Q_y$.
+\item Show, in fact, that there is a bijection between {\bf R} and Dedekind cuts in
+the rationals.
+\end{enumerate}
+
+\announce{Solution 3:}
+\renewcommand{\theenumi}{(\alph{enumi})}
+\begin{enumerate}
+\item Since every $q \in Q_y$ satisfies $q < y$, then we know that $y$ is an upper bound for $Q_y$. Suppose there exists a $z$ such that $z < y$. Now choose an arbitrary rational such that $z < r < y$. This is possible by the density property of $\bf R$. Then $r \in Q_y$ and $r > z$, so $z$ cannot be an upper bound, thus $y$ is the least upper bound, or supremum. \qed
+\item Let $A$ be a Dedekind cut. Define $y = \sup A$ in the reals. Note that the supremum must exist since we define that $A$ is bounded. Firstly, if $q \in A$, then $q < y$ ($y = \sup A \notin A$). Thus $q \in Q_y$. If $q < y$, then $q$ isn't an upper bound for $A$, so there must exist some real, $r \in A$, such that $r > q$. Since $r \in A$, and $r$ is rational with $q < r$, we have $q \in A$. (By this property: $x \in A$, and $t < x$ then we have $t \in A$). Thus, $A = Q_y$. \qed
+\item Observe that the map $y \mapsto Q_y$ is a bijection. The injectivity follows when if $Q_y = Q_z$, then by application of our result in (a) we have $y = \sup Q_y = \sup Q_z = z$. The surjectivity follows from (b), where we proved that every Dedekind cut has the form $Q_y$ for some $y \in \bf R$. Thus, we have shown there is a bijection between $\bf R$ and Dedekind cuts. \qed
+\end{enumerate}
+
+\announce{Problem 4:} Prove {\em Dirichlet's Approximation Theorem.} Given any
+positive real number $x$ and any integer $N > 1$, prove that there exist integers
+$h$ and $k$ with $0 < k \leq N$ such that $|kx - h| < 1/N$. That is, there is some
+relatively small multiple of $x$ that is close to an integer. {\em Hint:} Consider
+the numbers $tx - \lfloor tx \rfloor$ as $t$ varies from $0$ upto $N$. Show that
+some pair of these must differ by at most $1/N$.
+
+\announce{Solution 4:} Let $\{tx\}$ be the fractional part of $tx$. So each $\{tx\}$ lies in the interval $[0,1).$ Partition this interval into $N$ half-open sub-intervals ($[0, 1/N), [1/N, 2/N)...[(N-1)/N, 1)$. Notice that there are $N+1$ values $\{tx\}$, thus by the Pigeonhole Principle, at least two of these fractional parts lie on the same sub-interval. This means that for some, $a,b \in \bf{Z}$, that $\{ax\}$ and $\{bx\}$ lie in the same sub-interval, where $a > b$. Then the absolute value of their difference must be less than $\frac{1}{N}$, suppose $k = a-b$, and $h = \floor{ax}- \floor{bx}$. Then $|kx -h| = |(a-b)x - (\floor{ax}- \floor{bx})| = |\{ax\} -\{bx\}| < \frac{1}{N}$. Since $0 \le b < a \le N$, we arrive at $0 < k \le N$. \qed
+
+\announce{Problem 5:} If $x$ is irrational, prove that there are infinitely many
+rational numbers $h/k$ with $k > 0$ for which $|x - h/k| < 1/k^{2}$. That is,
+there are a lot of rationals that approximate $x$ so closely that the error is less
+than $1/k^2$ where $k$ is the denominator of the rational number. {\em Hint:}
+assume there are only a finite number of such approximations, $h_1/k_1, h_2/k_2,
+\ldots, h_p/k_p$. Let $\delta$ be the smallest of the number $x - h_i/k_i$ and
+apply the previous problem with any integer $N > 1/\delta$. The previous problem says that irrational numbers can be well-approximated by
+carefully chosen rational numbers. In general, the best approximation with a given
+denominator $k$ satisfies $|x - h/k| \leq 1/(2k)$. But some particular
+denominators give much better approximations. {\em Hurwitz's Approximation
+Theorem} says that in general the best you can do is that there are infinitely many
+rationals $h/k$ that are within $1/(k^2 \sqrt{5})$ of $x$, but it is known that if
+you increase either the exponent $2$ or the coefficient $\sqrt{5}$ there will be
+some numbers that only have finitely many approximations that are that good. In
+fact, {\em no} algebraic number (a root of a polynomial with integer coefficients)
+ever admits infinitely many good approximations with an exponent larger than 2, a
+fact for which Klaus Roth won a Fields medal.
+
+\announce{Solution 5:} For the sake of contradiction (sorry Dr. Fogel), assume that there are a finite number of rationals, $\frac{h}{k}$, such that $|x - \frac{h}{k}| < \frac{1}{k^2}$. Let $\delta$ be the equivalent to the minimum of $\{|x-\frac{h_i}{k_i} : i = 1, 2, 3 \dots, p\}$. This is the finite list. Since $x$ is irrational, $\delta > 0$. Choose a $N > \max\{\frac{1}{\delta}, k_1, k_2, \dots , k_p\}$. By Dirichlet's theorem, there exists a $h, k$, where $0 < k \le N$, and $|kx-h| < \frac{1}{N}.$ Then $\left|x - \frac{h}{k}\right| = \frac{|kx - h|}{k} < \frac{1}{kN} < \frac{1}{k^2}$. Since $k \le N$. That means $\frac{h}{k}$ isn't in our original finite list. This is a contradiction of the problem's assumption that the list was complete. Therefore, there must exist infinitely many such approximations. \qed
+
+
+\announce{Problem 6:} Prove that there is no way to define an order relation $<$ on
+the complex numbers that is compatible with the axioms as we have given them for
+real numbers.
+
+\announce{Solution 6:} Assume that an order exists; then either $i < 0$ then $-i > 0$, so by squaring: $i^2 = -1 \ngtr 0$ contradicting the positive closure axiom by way of $-1 < 0$. Note: if $i > 0$, then we have $i \cdot i = i^2 = -1 >0$, which is also false. $i \neq 0$, by definition, and also as we've shown $i \cdot i = -1 \neq 0.$ \qed
+\end{document}

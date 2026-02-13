@@ -1,0 +1,89 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+% The command below writes your name and assignment number in the top right
+% Replace ++your name++ with (surprise!) your name, and ++hw++ with the
+% number of the assignment
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\cfoot{}
+\lhead{\bf Kalyan Cherukuri}
+\rhead{\bf
+Theory of Analysis \\
+Assignment 4}
+% The command below defines a new command for introducing a new problem
+% or solution. Use it when writing out future assignments
+\newcommand{\announce}[1]
+{\vspace\baselineskip{\parindent0in {\bf #1}}}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+
+\begin{document}
+\announce{Problem 1:} Let $\{x_n\}$ be a sequence such that for every $\epsilon >0$
+there is an $N$ so that whenever both $m$ and $n$ are greater than $N$ then $|x_m -
+x_n| < \epsilon$. That is, eventually the terms of the sequence are arbitrarily
+close to each other. Such a sequence is called a \emph{Cauchy sequence}. Prove
+that a sequence converges if and only if it is a Cauchy sequence.
+
+\announce{Solution 1:} The problem states if and only if, thus we must prove both sides. ($\implies$) Suppose that $\{x_n\}$ is convergent to some value of a limit, $\ell$ ($x_n \to \ell$). Consider a $\epsilon > 0$. Since $x_n \to \ell$, there exists a $N$ such that for all $n > N$,  $|x_n - \ell| < \frac{\epsilon}{2}$. Then for all $m, n > N$: $|x_m-x_n| = |x_m-\ell + \ell - x_n| \le |x_m - \ell | + |\ell - x_n| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.$ Thus, the sequence is Cauchy. ($\impliedby$) Suppose that $\{x_n\}$ is Cauchy. Every Cauchy sequence is bounded. Consider for an $\epsilon = 1$, there exists $N$ such that $|x_n - x_N|<1, \forall n>N$. So $|x_n|<|x_N|+1, \forall n > N$. This means that all such Cauchy sequences, $\{x_n\}$ is bounded by $\max\{|x_1|, |x_2|, \dots, |x_N|, |x_N|+1\}$. This means that we can apply the Bolzano-Weierstrass theorem, which tells us that some subsequence exists such that $x_{n_k} \to \ell$. Consider a $\epsilon > 0$. Choose $N_1$ such that for all $m,n > N_1$, $|x_m - x_n| < \frac{\epsilon}{2}$. Since $x_{n_k} \to \ell$, choose $N_2$ such that for all $k > N_2$, $|x_{n_k} - \ell | < \frac{\epsilon}{2}$. Let $N = \max(N_1, N_2)$ and let $n > N$. Choose $k$ large enough such that $n_k > N$. Then by the triangle inequality: $|x_n - \ell | \le |x_n - x_{n_k}| + |x_{n_k} - \ell|. $ Since $n, n_k$ are both greater than $N_1$, we know that $|x_n - x_{n_k}|< \frac{\epsilon}{2}$ by the Cauchy property. Since $k > N_2$, we know that  $|x_{n_k} - \ell| < \frac{\epsilon}{2}$ by the subsequence convergence property. Therefore, $|x_n - \ell| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.$ So $x_n \to \ell$. \qed
+
+
+
+
+\announce{Problem 2:} Prove that the sequence $\{\sqrt[n]{2}\}$ is monotone
+(decreasing to be exact) and bounded. Then find its limit by determining its
+infimum.
+
+\announce{Solution 2:} We will use the equivalent form numerous times throughout this proof: $\sqrt[n]{2} = 2^{\frac{1}{n}}$. Observe, $\frac{x_{n+1}}{x_n} = \frac{2^{\frac{1}{n+1}}}{2^{\frac{1}{n}}} = 2^{\frac{-1}{n(n+1)}} < 1$ ($n(n+1) > 0$ implies that $\frac{-1}{n(n+1)} <0$). Thus by a ratio test comparison we observe that the sequence is strictly decreasing ($x_{n+1} < x_n, \forall n \in \bf{N}$), proving monotonicity. The sequence is clearly bounded, as the sequence is $\sqrt[n]{2} > 1, \forall n$. For the lower bound, it is quite natural to observe $2 > 1$, to arrive at $2^{\frac{1}{n}} > 1^{\frac{1}{n}} = 1, \forall n \in \bf{N}$. The upper bound can be derived via the sequence's strictly decreasing property we discovered prior. This means that the maximum value of the sequence occurs at the very first possible $n \in \bf{N}$, so $n =1$, giving us $\sqrt[1]{2} = 2$. Each subsequent term in the sequence must be lower than the prior term, since this is the genesis of the sequence, there doesn't exist a prior term that is larger. We have simply established that 1 is \textit{a} lower bound, we still need to show that 1 is the infimum (i.e., greatest lower bound). To do this, we will show that there is no number greater than 1 that can be a lower bound. Let $\epsilon > 0$, be some arbitrary value. We will show that there exists some $n \in \bf{N}$ such that $\sqrt[n]{2} < 1+ \epsilon $, which proves that $1+\epsilon$ cannot be a lower bound. So to start, $2^{\frac{1}{n}} < 1 + \epsilon$. It is intuitive to raise both sides to a power, $n$, to get rid of the exponent $\frac{1}{n}$. This gets us to $2 < (1+\epsilon)^n$. By the Binomial Theorem, $(1+\epsilon)^n = 1 + n\epsilon + \frac{n(n-1)}{2} \epsilon^2 + \dots > 1 + n\epsilon$. Simplifying the inequality, we observe that it is sufficient to show: $1 + n\epsilon > 2$, after some rearrangement and simplifications: $n > \frac{1}{\epsilon}$. Application of the Archimedean Property tells us that there exists a $n \in \bf{N}$, such that $n > \frac{1}{\epsilon}$. For this $n$, we have in our original expression that $\sqrt[n]{2} < 1+\epsilon$. Therefore $1 + \epsilon$ cannot be a lower bound for any such $\epsilon > 0$, proving that $\inf \{x_n\} = 1$. Since the sequence is monotone and decreasing with an infimum of 1, we can now show that the sequence is convergent to 1. Let $\epsilon > 0$. From the infimum argument, there exists a $N \in \bf{N}$, such that $x_N < 1 + \epsilon$. Since the sequence is decreasing, $\forall n \ge N$, we have $1 < x_n \le x_N < 1 + \epsilon$. Which gives $|x_n -1| < \epsilon$. Therefore, $\lim_{n \to \infty}x_n = 1 = \inf \{x_n\}.$ \qed
+
+
+
+\announce{Problem 3:} (Exercise 2.1.22 in the text) Let $\{x_n\}$ be a sequence
+such that its subsequences $\{x_{2n}\}$, $\{x_{2n+1}\}$, and $\{x_{3n}\}$ all
+converge. Show that $\{x_n\}$ must converge.
+
+\announce{Solution 3:} Treat each subsequence that is convergent to its own unique limit. So $x_{2n} \to \ell_1, x_{2n+1} \to \ell_2, \text{and } x_{3n} \to \ell_3$. Consider the subsequence $\{x_{6n}\}$ which is a subseqence of both $\{x_{2n}\}$ and $\{x_{3n}\}$, thus $\ell_1 = \ell_3$. Now consider, the subsequence $\{x_{6n+3}\}$, which is a subsequence of both $\{x_{2n+1}\}$ and $\{x_{3n}\}$, so $\ell_2 = \ell_3$. By the transitive property, this means that $\ell_1 = \ell_2 = \ell_3 = \ell$. Every term $x_n$, must be in either $\{x_{2n}\}$ or $\{x_{2n+1}\}$ (even or odd), so $x_n \to \ell$. 
+
+
+\announce{Problem 4a:} Let $\{a_n\}$ be a sequence converging to the $A$ given in
+each part below. For each $A$, provide (with proof, of course) such a sequence for
+which $\{\lfloor a_n\rfloor\}$ converges, or prove the no such sequence exists.
+\renewcommand{\theenumi}{(\alph{enumi})}
+\begin{enumerate}
+    \item $A = 2$.
+    \item $A = 2.5$.
+\end{enumerate}
+
+\announce{Solution 4a:}
+\renewcommand{\theenumi}{(\alph{enumi})}
+\begin{enumerate}
+    \item  Let $a_n = 2 + \frac{1}{n}$. Then $a_n \to 2$, and also additionally that means that $\floor{a_n} =2$ for all such $n \in \bf{N}$ (since $\frac{1}{n} < 1, \forall n \in \bf{N}$). So $\floor{a_n} \to 2$. \qed
+    \item Let $a_n = 2.5 + \frac{1}{n}$, then $a_n \to 2.5$, and then the $\floor{a_n} = 2, \forall n \in \bf{N}$. This is because $2.5 +  \frac{1}{n} = 2 + \frac{1}{2}+  \frac{1}{n}$ all such fractional components not reaching a whole number become $0$ as defined by the floor operator. Thus it is convergent ($\floor{a_n} \to 2.$). Note: If I misread this problem and it's asking if there's a sequence such that $\floor{a_n}$ converges to the given $A$, then for $A=2.5$ it is impossible because the floor operator demands the output to be integral. \qed
+\end{enumerate}
+
+
+\announce{Problem 4b:} Let $\{a_n\}$ be a sequence converging to the $A$ given in
+each part below. For each $A$, provide (with proof, of course) such a sequence for
+which $\{\lfloor a_n\rfloor\}$ diverges, or prove the no such sequence exists. 
+\renewcommand{\theenumi}{(\alph{enumi})}
+\begin{enumerate}
+    \item $A = 2$.
+    \item $A = 2.5$.
+\end{enumerate}
+
+\announce{Solution 4b:}
+\renewcommand{\theenumi}{(\alph{enumi})}
+\begin{enumerate}
+    \item Consider $a_n = 2 + \frac{(-1)^n}{n}$, then $a_n \to 2$ ($|\frac{(-1)^n}{n}| = \frac{1}{n} \to 0$). This induces clear casework onto $n$, whether it's odd or even. If $n$ is even, then $a_n = 2 + \frac{1}{n} > 2$, so $\floor{a_n} = 2$. For the case where $n$ is odd, then $a_n = 2 - \frac{1}{n} < 2$, so $\floor{a_n} = 1$. This clear oscillation between $2$ and $1$ means that such a sequence converges to $2$ as desired for $a_n$ but diverges for $\floor{a_n}$. \qed
+    \item No such sequence exists. This is because $2.5$ isn't an integer. We will show this by taking some $\epsilon > 0$, such that the interval $(2.5-\epsilon, 2.5+\epsilon)$ contains no integral values. Since $a_n \to 2.5$, there exists $N \in \bf{N}$, such that $\forall n \geq N$, $a_n \in (2.5-\epsilon, 2.5+\epsilon)$. Thus, $\forall n \geq N$, $\floor{a_n}$ takes the same constant value over the interval, $(2.5-\epsilon, 2.5+\epsilon)$, with that value being 2. So $\floor{a_n} \to 2$, regardless. For instance, take a $\epsilon = 0.25$, then our interval becomes $(2.25, 2.75)$, which doesn't contain any such integers. Since $a_n \to 2.5$, there exists $N \in \bf{N}$, such that $\forall n \ge N$, that $a_n \in (2.25, 2.75)$. Meanwhile, $\forall n \ge N$, $\floor{a_n} =2$. Thus $\floor{a_n} \to 2$. \qed
+\end{enumerate}
+
+\vspace\baselineskip
+Problem~4 shows that you can't always swap the order of taking a limit and
+putting numbers into a function. Do you know when you are allowed to swap the
+order? \textbf{Answer:} You can swap the limit and the function when the function is continuous at the point that we're taking that limit at. In this case, the floor function is clearly discontinuous at all $z \in \bf{Z}$ (integers). But the floor function is continuous at non-integer values (like 2.5), so divergence is possible for 2, where we can oscillate as we demonstrate, but we cannot for 2.5.
+
+
+
+\end{document}
