@@ -1,0 +1,58 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+
+% The command below writes your name and assignment number in the top right
+% Replace ++your name++ with (surprise!) your name, and ++hw++ with the
+% number of the assignment
+
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\pagestyle{fancy}
+\cfoot{}
+\rhead{\bf
+Theory of Analysis \\
+Assignment 9}
+
+\lhead{Kalyan Cherukuri}
+
+% The command below defines a new command for introducing a new problem
+% or solution.  Use it when writing out future assignments
+
+\newcommand{\announce}[1]
+{\vspace\baselineskip{\parindent0in {\bf #1}}}
+
+\begin{document}
+
+\announce{Problem 1:} (Textbook problem 5.1.2) Let $f:[0,1]\to \mathbf R$ be given by $f(x) = x$.  Show that $f \in \mathcal R[0,1]$ and find $\int_0^1 f(x)\, dx$ using the definitions and theorems proven to this point.
+
+\announce{Solution 1:} Consider a uniform partition, $P_n = \{0, \frac{1}{n}, \frac{2}{n}, \dots, 1\}$. For some $kth$ sub-interval $[\frac{k-1}{n}, \frac{k}{n}]$. Let $m_k$ be the minimum value over this subinterval such that $m_k = \frac{k-1}{n}$, and $M_k$ is the maximum value over this subinterval such that $M_k = \frac{k}{n}$. Then we have the upper and lower Darboux sums: $ U(P_n, f) - L(P_n, f) = \sum^n_{k=1} \frac{1}{n} \cdot \frac{1}{n} = \frac{n}{n^2} = \frac{1}{n} \to 0, \text{when } n\to \infty$. Thus, $f \in \mathcal R[0,1]$, since $L(P_n, f) = \frac{1}{n^2} \sum^n_{k=1} (k-1) = \frac{n-1}{2n}$ and $U(P_n, f) = \frac{1}{n^2} \sum^n_{k=1} (k) = \frac{n+1}{2n}$. By the Squeeze Theorem, observe that they both squeeze to $\frac{1}{2}$ as $n\to \infty$, and it is a \textbf{fact} that when both sums are equivalent (they both squeeze to $\frac{1}{2}$), the integral $\int^1_0 xdx = \frac{1}{2}$.  \qed
+
+\announce{Problem 2:} (Textbook problem 5.1.8) Let $f\in \mathcal R[a,b]$.  Let $\alpha > 0$ and $\beta \in \mathbf R$ be given.  Define $g(x) = f(\alpha x + \beta)$ on $I = [\frac{a - \beta}{\alpha},\frac{b - \beta}{\alpha}]$.  Show that $g \in \mathcal R(I)$.
+
+\announce{Solution 2:} For each such point $y_k$ of the partition, $P$, of $[a,b]$ obtaining a partition $Q$ on $I$, let $x_k = \frac{y_k - \beta}{\alpha}$. Since $\alpha > 0$, substituting $h = \alpha x + \beta$ is guaranteed to be strictly increasing. This means that the $\inf_{[x_{k-1}, x_k]} g = \inf_{[y_{k-1}, y_k]} f$, and $\Delta x_k = \frac{\Delta y_k}{\alpha}$. The algebra of the difference between Darboux upper and lower is $U(Q, g) - L(Q, g) = \frac{1}{\alpha} (U(P, f) - L(P, f))$. Take an $\epsilon > 0, $ choose a partition, $P$, such that $U(P, f) - L(P, f) < \alpha \epsilon $, then $U(Q, g) - L(Q, g) < \epsilon$, so $g \in \mathcal R (I)$. \qed 
+
+\announce{Problem 3:} (Textbook problem 5.1.9) Modifications of a function at a single point make no difference.  Let $f,g:[a,b]\to \mathbf R$ be functions such that $f(x) = g(x)$ for all $x \in (0,1]$---they might be different at $x = 0$.  Suppose $f$ is integrable.  Show that $g$ is also, and that $\int_0^1 f = \int_0^1 g$.
+
+\announce{Solution 3:}
+First since $f$ and $g$ agree over $(0, 1]$, they can differ solely on a partition
+that includes $x = 0$. So consider the subinterval $[0, x_0]$, with width as
+$\Delta x_0$. There is some bounded value of $M$ for both functions, so then the
+infimum and the supremum on the interval $[0, x_0]$ can only be different by $2M$.
+Thus on this partition, $P$, we have these expressions: $|U(P,f) - U(P,g)| \le 2M\,\Delta x_0, |L(P,f) - L(P,g)| \le 2M\,\Delta x_0.$ Since we have $f \in \mathcal{R}[0,1]$, then for some $\varepsilon > 0$, we can take a partition such that $U(P,f) - L(P,f) < \frac{\varepsilon}{2}$ and
+$\Delta x_0 < \frac{\varepsilon}{8M}$. Then:$U(P,g) - L(P,g)
+  \le \bigl(U(P,f) + 2M\Delta x_0\bigr) - \bigl(L(P,f) - 2M\Delta x_0\bigr)
+  < \frac{\varepsilon}{2} + \frac{4M\varepsilon}{8M} = \varepsilon.$ So $\overline{\int_0^1} g = \underline{\int_0^1} g$, thus $g \in \mathcal{R}[0,1]$, and the same inequalities force $\int_0^1 g = \int_0^1 f$. \qed
+
+\announce{Problem 4:} (Textbook problem 5.1.10) Let $f:[0,1] \to \mathbf R$ be bounded and let $P_n$ be the partition $\{0, 1/n, 2/n, \ldots, (n-1)/n, 1\}$.  Is the sequence of lower Darboux sums $\{L(P_n,f)\}_{n=1}^{\infty}$ guaranteed to be nondecreasing?  Prove or find a counterexample.
+
+\announce{Solution 4:} I claim this is not true. A trivial counterexample would be to consider a step function, so for example consider a function $f$ that equals $1$ over the interval $[\frac{1}{2}, 1]$, and $0$ over every other subinterval on $[0,1].$ Also, since this is a step function, it must be integrable because including its finitely many jumps in the partition $f$ is constant on every subinterval, making upper and lower Darboux sums equivalent. Consider, $P_3$, see, every subinterval in this partitioning would have width $\frac{1}{3}$ and each one spans the boundary of $[\frac{1}{2}, 1]$, so $m_k = 0$ (note: $m_k$ denotes the infimum or the minimum value of $f$ over the $k$th subinterval) on the first two and $L(P_3, f) = \frac{1}{3}$. For $P_2$, the subinterval $[\frac{1}{2}, 1]$ is completely within the support of $f$. So $m_2 = 1$ there, giving us $L(P_2, f) = \frac{1}{2} > 0$. So $L(P_2, f) = \frac{1}{2}$, then $L(P_3, f) = \frac{1}{3}$, which isn't nondecreasing behavior (and not monotonic). This means that there is no guarantee that the lower sums will increase. \qed
+
+
+\announce{Bonus:} (Textbook problem 5.1.14) Construct functions $f$ and $g$ where $f \in \mathcal R[0,1]$ is integrable, $g:[0,1]\to[0,1]$ is one-to-one and onto, but $f\circ g(x)$ is not integrable.
+
+\announce{Solution Bonus:} For this problem, let $f$ be Riemann integrable (any such function that is Riemann integrable suffices). And $g$ is a bijection such that for every subinterval the composition of $f \circ g$ achieves both its maximum and minimum values. Then for a partition $P$, we get the minimum value on the $k$th subinterval (same as problem 4), $m_k = 0$, and the maximum to be $M_k = 1, \forall k$. So $U(P, f \circ g) - L(P, f \circ g) = 1$ for every partition $P$. This thus means it is a \textbf{fact} that $f \circ g \notin \mathcal{R}[0,1]$. And we are done. \qed
+
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+% The command below writes your name and assignment number in the top right
+% Replace ++your name++ with (surprise!) your name, and ++hw++ with the
+% number of the assignment
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\cfoot{}
+\lhead{Kalyan Cherukuri}
+\rhead{\bf
+Theory of Analysis \\
+Assignment 5}
+% The command below defines a new command for introducing a new problem
+% or solution. Use it when writing out future assignments
+\newcommand{\announce}[1]
+{\vspace\baselineskip{\parindent0in {\bf #1}}}
+
+
+\begin{document}
+\announce{Problem 1:} (Textbook problem 2.3.6) Let $\{x_n\}$ and $\{y_n\}$ be
+bounded sequences with $x_n \leq y_n$ for all $n$. Show that $\limsup x_n \leq
+\limsup y_n$ and $\liminf x_n \leq \liminf y_n$.
+
+\announce{Solution 1:} Fix an index, $i$, then $\forall j \ge i$, $x_j \le y_j \le \sup_{n\ge i} y_n$, so by taking the supremum over $j \ge i$ gives $\sup_{j \ge i} x_j \le \sup_{n \ge i} y_n.$ Taking $i \to \infty$, yield the $\lim \sup x_n \le \lim \sup y_n.$ The infimum proof follows subsequently in the same format of the supremum proof. $\forall j \ge i$, we have $\inf_{n\ge i} x_n \le x_j \le y_j$, since $\inf_{n\ge i} x_n$ is a lower bound for $\{y_j : j \ge i\}$, it follows that $\inf_{n\ge i} x_n \le \inf_{j\ge i} y_j.$ Taking $i \to \infty$, yields the $\lim \inf x_n \le \lim \inf y_n.$ Thus, we are done. \qed
+
+\announce{Problem 2:} (Textbook problem 2.3.7) Let $\{x_n\}$ and $\{y_n\}$ be
+bounded sequences.
+\begin{enumerate}
+\renewcommand{\theenumi}{(\alph{enumi})}
+\item Show that $\{x_n + y_n\}$ is bounded.
+\item Show that $\liminf x_n + \liminf y_n \leq \liminf (x_n + y_n)$.
+\item Find explicit examples where the above inequality is strict.
+\end{enumerate}
+
+\announce{Solution 2:}
+\begin{enumerate}
+\renewcommand{\theenumi}{(\alph{enumi})}
+\item Since $\{x_n\}$ and $\{y_n\}$ are both bounded, $|x_n| \le L_1$, and $|y_n| \le L_2$, $\forall n$, so by Triangle Inequality: $|x_n+y_n| \le |x_n| + |y_n| \le L_1+L_2.$ \qed
+\item Take some index, $i$. Then $\forall j \ge i$. $x_j + y_j \ge \inf_{n \ge i}x_n + \inf_{n \ge i}y_n$. Taking the $\inf$ over $j \ge i$: $\inf_{j \ge i}(x_j + y_j) \ge \inf_{n \ge i}x_n + \inf_{n \ge i}y_n.$ As $i \to \infty$, we get the limit: $\lim \inf (x_n+y_n) \ge \lim \inf x_n + \lim \inf y_n.$ \qed
+\item Let $x_n = (-1)^n$, and $y_n = -x_n$ (note: this means that $y_n = (-1)^{n+1}$). Then $x_n + y_n = 0, \forall n$. So, $\lim \inf (x_n+y_n) = 0$, but, consider the latter where now $\lim \inf x_n + \lim \inf y_n = -1 + (-1) = -2$, which is strictly less than 0. \qed
+\end{enumerate}
+
+\announce{Problem 3:} (Since many of you wanted to use this on the last
+homework\ldots Textbook problem 2.3.10) Prove that every sequence contains a
+monotone subsequence. (Hence, bounded sequences must contain bounded monotone
+sequences which converge---another proof of Bolzano-Weierstra\ss.) (Hint: consider
+the peaks of a sequence. That is, consider the $n$ such that $x_m \leq x_n$ for
+all $m \geq n$. Either the sequence has infinitely many peaks or only finitely
+many.)
+
+\announce{Solution 3:} We will prove this with a proof by cases. (Case 1: consider infinite peaks) Let there be some set of $n$s, such that $n_1 < n_2 < \dots$ be all of the peaks. Then We have this fact: $x_{n_{k+1}} \le x_{n_{k}}$ (this follows from the idea that $n_k$ is a peak and $n_{k+1} > n_k$). This means that the sequence $\{x_{n_k}\}$ is monotone decreasing. (Case 2: consider a finite amount of peaks) Denote the last peak as $N$. Start with $n_1 > N$, since $n_1$ isn't a peak there exists some term $n_2$, such that $n_2 > n_1$, with $x_{n_2} > x_{n_1}$. Since $n_2 > N$, is also not a peak, there must exist an $n_3 > n_2$, with $x_{n_3} > x_{n_2}$, continuing the construction of this subsequence inductively, we see that this must be strictly increasing. Thus, we are done. \qed
+
+
+\end{document}

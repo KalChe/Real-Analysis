@@ -1,0 +1,68 @@
+
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+% The command below writes your name and assignment number in the top right
+% Replace ++your name++ with (surprise!) your name, and ++hw++ with the
+% number of the assignment
+\usepackage{fancyhdr}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\pagestyle{fancy}
+\cfoot{}
+\lhead{Kalyan Cherukuri}
+\rhead{\bf
+Theory of Analysis \\
+Assignment 8}
+% The command below defines a new command for introducing a new problem
+% or solution. Use it when writing out future assignments
+\newcommand{\announce}[1]
+{\vspace\baselineskip{\parindent0in {\bf #1}}}
+\begin{document}
+\announce{Problem 1:} (Textbook problem 4.1.10) Suppose the $I_1$ and $I_2$ are
+intervals, with $f:I_1\to I_2$ a bijection and $g:I_2\to I_1$ its inverse. Suppose
+further that $f(x)$ is differentiable at $c$, $f'(c) \neq 0$, and $g$ is
+differentiable at $f(c)$. Use the chain rule to find a formula for $g'(f(c))$ (in
+terms of $c, f(c), f'(c)$, etc.).
+
+\announce{Solution 1:} By definitions in the problem for $g$ and $f$, we know that $g(f(x)) = x, \forall x \in I_1$. We can simply differentiate $g(f(x))$, to yield this result (at $x = c$): $g'(f(c)) \cdot f'(c) = 1$. Thus, $g'(f(c)) = \frac{1}{f'(c)}$. \qed
+
+
+\announce{Problem 2:} (Textbook problem 4.1.11) Suppose $f:I \to \mathbf R$ is
+bounded and $g:I \to \mathbf R$ is differentiable at $c \in I$. Furthermore,
+suppose $g(c) = g'(c) = 0$. Show that $h(x) = f(x)g(x)$ is differentiable at $c$.
+Note: you do not know whether $f$ is differentiable, so you cannot use the product
+rule.
+
+\announce{Solution 2:} First, it seems natural to apply the definition of the derivative on $h$. Also, it may be useful to note that $g(c) = g'(c) = 0$, and subsequently $h(c) = f(c)g(c) = 0$. Hence proceeds the algebra! $\lim _{x \to c}\frac{h(x) - h(c)}{x-c} = \lim _{x \to c}\frac{f(x)g(x)}{x-c}$. There is another term $f(c)g(c)$, but we note earlier that this is equivalent to 0. Next, by using absolute values on this quotient and knowing the \textbf{fact} that $f$ is bounded, we can determine bounds and perhaps use the squeeze theorem to get the value. Observe: $\big|\frac{f(x)g(x)}{x-c} \big| = |f(x)| \cdot \big| \frac{g(x) - g(c)}{x-c} \big|$ (we sub back in $g(c)$ so that we can leave it in a form reminiscient of the differentiability definition).  $\leq k \cdot \big|\frac{g(x)-g(c)}{x-c}\big|$
+where $k$ is the bound on $f$. As $x \to c$, the right side goes to $k \cdot |g'(c)| = k \cdot 0 = 0$.
+By the squeeze theorem, $\lim_{x \to c} \frac{h(x)-h(c)}{x-c} = 0$, so $h'(c) = 0$.  \qed
+
+\announce{Problem 3:} (Textbook problem 4.2.5) Let $f:\mathbf R \to \mathbf R$ be a
+functions satisfying $|f(x) - f(y)| \leq (x-y)^2$ for all $x$ and $y$. Prove that
+$f$ is constant. (Hint: show that $f$ is differentiable and find its derivative.)
+
+\announce{Solution 3:} From the problem's condition, observe that we can simply rearrange to yield: $\big|\frac{f(x) - f(y)}{x-y}\big| \le |x-y|$. As $x \to y$, it's obvious that the right side of the inequality goes to $0$ ($|x-y| \to 0$). Going back to the original inequality, this conveniently gives us an application for the \textbf{Squeeze Theorem!} See, observe: $-|x-y| \le \frac{f(x) - f(y)}{x-y} \le |x-y|$, since $|x-y| \to 0$ (as $x \to y$), both sides of the inequality go to 0. So by the Squeeze Theorem $\lim_{x \to y} \frac{f(x) - f(y)}{x-y} = 0.$ So $f'(y) = 0, \forall y \in \bf R$. Since $f$ is differentiable everywhere, and that derivative at all values is equivalent to 0, that means that $f$ must be a constant. (In other words since $f$ has a 0 rate of change it must have a constant value for all values). This is a \textbf{fact}. \qed
+
+
+\announce{Problem 4:} (Textbook problem 4.2.9) Suppose $f$ and $g$ are
+differentiable functions defined on some interval $(a,b)$ with $c \in (a,b)$.
+Suppose that $f(c) = g(c) = 0$ and $g'(x) \neq 0$ if $x \neq c$, and that $
+\displaystyle \lim_{x\to c}\frac{f'(x)}{g'(x)}$ exists. Then show that $
+\displaystyle \lim_{x\to c} \frac{f(x)}{g(x)} = \lim_{x\to c} \frac{f'(x)}{g'(x)}$.
+Note: you still may not assume that either $f'$, $g'$, or $f'/g'$ is continuous!
+
+
+\announce{Solution 4:}
+Since $f(c) = g(c) = 0$, observe that for $x \neq c$:
+$\frac{f(x)}{g(x)} = \frac{f(x) - f(c)}{g(x) - g(c)}.$
+By Cauchy's generalized Mean Value Theorem, there exists a single point $p$ between $c$ and $x$ such that:
+$f'(p)(g(x) - g(c)) = g'(p)(f(x) - f(c)).$
+Since $f(c) = g(c) = 0$, this simplifies to $f'(p) \cdot g(x) = g'(p) \cdot f(x)$, so
+$\frac{f(x)}{g(x)} = \frac{f'(p)}{g'(p)}$
+where $g'(p) \neq 0$ since $p \neq c$. As $x \to c$, since $p$ is between
+$c$ and $x$, by the squeeze theorem $p \to c$ as well. Thus,
+$\lim_{x \to c}\frac{f(x)}{g(x)} = \lim_{p\to c}\frac{f'(p)}{g'(p)} = \lim_{x\to c}\frac{f'(x)}{g'(x)}.$ \qed
+\end{document}

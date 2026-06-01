@@ -1,0 +1,74 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{mathtools}
+% The command below writes your name and assignment number in the top right
+% Replace ++your name++ with (surprise!) your name, and ++hw++ with the
+% number of the assignment
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\pagestyle{fancy}
+\cfoot{}
+\lhead{Kalyan Cherukuri}
+\rhead{\bf
+Theory of Analysis \\
+Assignment 10}
+% The command below defines a new command for introducing a new problem
+% or solution. Use it when writing out future assignments
+\newcommand{\announce}[1]
+{\vspace\baselineskip{\parindent0in {\bf #1}}}
+\begin{document}
+In addition to the problems below, some problems that are definitely worth looking
+at: 5.2.10, 5.2.15, 5.2.16, 5.2.17, 5.3.5, 5.3.8, 5.3.9, 5.3.12.
+
+
+\announce{Problem 1:} (Text exercise 5.2.4) Prove the \emph{Mean Value Theorem for
+Integrals}: if $f:[a,b]\to \mathbf R$ is continuous then there exists $c\in[a,b]$
+such that $\int_a^b f = f(c)(b-a)$.
+
+\announce{Solution 1:} Apply the Extreme Value Theorem (EVT), which tells us that the function, $f$, reaches a maximum value, $M$, and a minimum value, $m$, over $[a,b]$. Since these are the extreme values, it is a \textbf{fact} that $m \le f(x) \le M$. Integration over the interval gives us: $m(b-a) \le \int^b_a f \le M(b-a)$, so if we take some $F = \frac{1}{b-a}\int^b_a f$, we know that $m \le F \le M$. Since $f$ is continuous on the interval, and has a minimum and maximum value, by application of the Intermediate Value Theorem (IVT), there is a guarantee that there exists a $c \in [a,b]$, such that $f(c) = F = F = \frac{1}{b-a}\int^b_a f$, thus, we have by rearrangement: $\int^b_a f = f(c)(b-a).$ \qed
+
+\announce{Problem 2:} (Text exercise 5.2.11) Show that the function $$f(x) =
+\begin{cases} 1/k & \mbox{if $x = m/k$ in lowest terms} \\ 0 & \mbox{if $x$ is
+irrational} \end{cases}$$ is Riemann integrable. In particular, show $\int_0^1 f =
+0$.
+
+\announce{Solution 2:} Consider some $\epsilon > 0$. The set $S = \{x \in [0,1] : f(x) \ge \epsilon\}$ consists exactly of rationals $\frac{m}{k}$ with $k \le \frac{1}{\epsilon}$, which is a finite set, say of some size $N$. Now construct a partition $P$ of $[0,1]$ by placing a small interval of width $\frac{\epsilon}{N}$ around each point of $S$, so these intervals have total length at most $\epsilon$. On these intervals $f \le 1$, contributing at most $\epsilon$ to $U(f, P)$. On every other subinterval, $f(x) < \epsilon$ everywhere, contributing at most $\epsilon$ to $U(f, P)$. So $U(f, P) < 2\epsilon$. Since every subinterval contains irrationals where $f = 0$, we have $L(f, P) = 0$. Thus $U(f, P) - L(f, P) < 2\epsilon$, and since $\epsilon$ was arbitrary, $f$ is Riemann integrable. Since $L(f, P) = 0$ for every partition $P$, we can conclude $\int_0^1 f = 0$. \qed
+
+\announce{Problem 3:} (Text exercise 5.3.7) Let $f:[a,b]\to \mathbf R$ be
+continuous. Fix a constant $\epsilon > 0$. For $x \in [a + \epsilon, b -
+\epsilon]$ define
+\[ g(x) = \frac{1}{2\epsilon}\int_{x-\epsilon}^{x+\epsilon} f.\]
+\begin{enumerate}[label=\alph*)]
+\item Show that $g$ is differentiable and find the derivative.
+\item Let $f$ be differentiable. For a fixed $x$, what happens to $g'(x)$ as $
+\epsilon$ gets smaller?
+\item For $f(x) = |x|$ and $\epsilon = 1$ determine the function $g$ (you may
+assume $[a,b]$ is as big as you like).
+\end{enumerate}
+
+\announce{Solution 3:}
+\begin{enumerate}[label=\alph*)]
+\item Let $F(x) = \int_a^x f$, so $g(x) = \frac{1}{2\epsilon}(F(x+\epsilon) - F(x-\epsilon))$. Since $f$ is continuous, $F$ is differentiable with $F' = f$ by the Fundamental Theorem of Calculus. Apply the chain rule, $g'(x) = \frac{f(x+\epsilon) - f(x-\epsilon)}{2\epsilon}.$ \qed
+
+\item As $\epsilon \to 0$, $g'(x) = \frac{f(x+\epsilon) - f(x-\epsilon)}{2\epsilon}$ is just the slope of $f$ across an interval of width $2\epsilon$ centered at $x$. As that interval shrinks to a point, this approaches the instantaneous rate of change observed with the derivative formula (or definition), so $g'(x) \to f'(x)$.
+
+\item For $f(x) = |x|$ and $\epsilon = 1$, we compute $g(x) = \frac{1}{2}\int_{x-1}^{x+1} |t| \, dt$ by splitting into cases based on whether $0$ falls inside $[x-1, x+1]$. If $x \ge 1$: the interval is entirely positive, so $g(x) = \frac{1}{2}\int_{x-1}^{x+1} t \, dt = \frac{(x+1)^2 - (x-1)^2}{4} = x.$ If $x \le -1$: symmetrically $g(x) = -x.$ If $|x| < 1$: $g(x) = \frac{1}{2}\left(\int_{x-1}^{0} (-t) \, dt + \int_{0}^{x+1} t \, dt\right) = \frac{(x-1)^2 + (x+1)^2}{4} = \frac{x^2+1}{2}.$ Thus $$g(x) = \begin{cases} -x & x \le -1 \\ \frac{x^2+1}{2} & |x| < 1 \\ x & x \ge 1. \end{cases}$$ \qed
+\end{enumerate}
+
+
+\announce{Problem 4:} Let $f:[a,b]\to \mathbf R$ be a positive, continuous
+function. By the extreme value theorem, $f$ achieves a maximum value $M$ on $[a,b]
+$. Show that
+\[ \lim_{n\to\infty} \left(\int_a^b (f(x))^n\,dx\right)^{1/n} = M.\]
+(You may assume that for any positive constant $\alpha$, $\lim_{n\to\infty}
+\alpha^{1/n} = 1$.)
+
+\announce{Solution 4:} The upper bound is trivial. Observe that since $f(x) \le M$, we have $\left(\int_a^b f^n\right)^{1/n} \le \left(M^n(b-a)\right)^{1/n} = M(b-a)^{1/n} \to M.$ For the lower bound, since $f$ is continuous and attains its maximum $M$ at some point $x_M \in [a,b]$, for any $r \in (0, M)$ there exists a subinterval $[c, d] \subset [a,b]$ on which $f(x) \ge M - r$. Then
+$\left(\int_a^b f^n\right)^{1/n} \ge \left(\int_c^d f^n\right)^{1/n} \ge (M - r)(d - c)^{1/n} \to M - r$
+as $n \to \infty$, since $(d-c)^{1/n} \to 1$ by the given \textbf{fact}. Since $r$ was arbitrary, the lower bound approaches $M$, so by the squeeze theorem
+$\lim_{n\to\infty} \left(\int_a^b (f(x))^n \, dx\right)^{1/n} = M.$ \qed
+
+\end{document}

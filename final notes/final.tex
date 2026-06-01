@@ -1,0 +1,846 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{hyperref}
+\pagestyle{fancy}
+\cfoot{}
+\lhead{\bf Kalyan Cherukuri}
+\chead{\bf Theory of Analysis - Final Notes}
+\rhead{\bf Page: \thepage}
+
+\newtheoremstyle{mythm}
+  {6pt}{6pt}{\itshape}{}{\bfseries}{.}{.5em}{}
+\newtheoremstyle{mydef}
+  {6pt}{6pt}{}{}{\bfseries}{.}{.5em}{}
+
+\theoremstyle{mythm}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+
+\theoremstyle{mydef}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}{Example}
+\newtheorem{cex}{Counterexample}
+
+\begin{document}
+
+\subsection{General Properties}
+
+\begin{defn}[Archimedean Property]
+For every $x\in\mathbb{R}$, there exists $n\in\mathbb{N}$ such that $n>x$. Equivalently, for every $\varepsilon>0$, there exists $n\in\mathbb{N}$ such that $\frac1n<\varepsilon$.
+\end{defn}
+
+\begin{defn}[Density]
+A set $A\subseteq\mathbb{R}$ is dense if for every $a<b$, there exists $x\in A$ such that $a<x<b$. In particular, $\mathbb{Q}$ and $\mathbb{R}\setminus\mathbb{Q}$ are dense in $\mathbb{R}$.
+\end{defn}
+
+\begin{thm}[Dirichlet Approximation]
+For every irrational $\alpha$ and $N\in\mathbb{N}$, there exist integers $p,q$ with $1\le q\le N$ such that $\left|\alpha-\frac pq\right|<\frac1{qN}$. Equivalently, infinitely many $\frac pq\in\mathbb{Q}$ satisfy $\left|\alpha-\frac pq\right|<\frac1{q^2}$.
+\end{thm}
+
+\begin{defn}[Dedekind Completeness and Cut]
+$\mathbb{R}$ is Dedekind complete if every nonempty subset bounded above has a supremum. A Dedekind cut is a partition $\mathbb{Q}=A\cup B$ with $A,B\neq\emptyset$, $A\cap B=\emptyset$, $a<b$ for all $a\in A,b\in B$, and $A$ has no greatest element.
+\end{defn}
+
+\begin{thm}[Approximation Theorem]
+For every $x\in\mathbb{R}$ and $\varepsilon>0$, there exists $q\in\mathbb{Q}$ such that $|x-q|<\varepsilon$.
+\end{thm}
+
+\begin{thm}[Nested Interval Property]
+If $I_n=[a_n,b_n]$, $I_{n+1}\subseteq I_n$, and $(b_n-a_n)\to0$, then there exists a unique $x\in\bigcap_{n=1}^\infty I_n$.
+\end{thm}
+
+\begin{thm}[Bernoulli's Inequality]
+If $x>-1$ and $n\in\mathbb{N}$, then $(1+x)^n\ge1+nx$.
+\end{thm}
+
+\begin{defn}[Field Axioms]
+Closure: $x+y,xy\in\mathbb{R}$; Commutativity: $x+y=y+x$, $xy=yx$; Associativity: $(x+y)+z=x+(y+z)$, $(xy)z=x(yz)$; Distributivity: $x(y+z)=xy+xz$; Substitution: if $w=x$ and $y=z$, then $w+y=x+z$ and $wy=xz$.
+\end{defn}
+
+\begin{thm}[Triangle Inequalities]
+$|x+y|\le|x|+|y|$, $||x|-|y||\le|x-y|$, $|xy|=|x||y|$, and $\left|\frac{x}{y}\right|=\frac{|x|}{|y|}$ for $y\neq0$.
+\end{thm}
+
+\begin{thm}[Supremum and Infimum Properties]
+Let $A,B,S,T\subseteq\mathbb{R}$ be nonempty. If $\sup A=a$ and $\sup B=b$ then for $C=\{x+y:x\in A,y\in B\}$ we have $\sup C=a+b$. If $\inf A=a$ and $\inf B=b$ then $\inf(A+B)=a+b$. If $s\le t$ for all $s\in S,t\in T$ and $T$ has $\sup T$, then $S$ has a supremum and $\sup S\le \sup T$. Also, if $s\ge t$ for all $s\in S,t\in T$ and $T$ has $\inf T$, then $S$ has an infimum and $\inf S\ge \inf T$.
+\end{thm}
+
+\subsection{Sequences and Their Limits}
+
+\begin{defn}[Sequence]
+A \textit{sequence} is a function $f : \mathbb{N} \to \mathbb{R}$. We write its values as $x_1, x_2, x_3, \ldots$ and denote the sequence $\{x_n\}$.
+\end{defn}
+
+\begin{defn}[Convergence]
+Let $\{x_n\}$ be a sequence and $L \in \mathbb{R}$. We say $\{x_n\}$ \textit{converges to} $L$, written $x_n \to L$ or $\lim_{n \to \infty} x_n = L$, if for every $\epsilon > 0$ there exists $N \in \mathbb{N}$ such that for all $n > N$, $|x_n - L| < \epsilon$. If no such $L$ exists the sequence \textit{diverges}.
+\end{defn}
+
+\begin{thm}
+A convergent sequence has exactly one limit.
+\end{thm}
+\begin{proof}
+Suppose $x_n \to L$ and $x_n \to M$. For any $\epsilon > 0$ choose $N_1, N_2$ so that $|x_n - L| < \epsilon/2$ for $n > N_1$ and $|x_n - M| < \epsilon/2$ for $n > N_2$. For $n > \max(N_1, N_2)$, $|L - M| \leq |L - x_n| + |x_n - M| < \epsilon$. Since $\epsilon$ was arbitrary, $L = M$.
+\end{proof}
+
+\begin{thm}
+If a sequence is unbounded, it diverges. (The converse fails: bounded sequences need not converge.)
+\end{thm}
+
+\begin{defn}[Bounded Sequence]
+A sequence $\{x_n\}$ is \textit{bounded} if $\exists M > 0$ such that $|x_n| \leq M$ for all $n$.
+\end{defn}
+
+\begin{thm}[Convergent $\Rightarrow$ Bounded]
+Every convergent sequence is bounded. If it's unbounded, it diverges.
+\end{thm}
+\begin{proof}
+Let $x_n \to L$. For $\epsilon = 1$ choose $N$ such that $|x_n - L| < 1$ for $n > N$. Then $|x_n| \leq |x_n - L| + |L| < 1 + |L|$ for $n > N$. Set $M = \max\{|x_1|, \ldots, |x_N|, 1 + |L|\}$.
+\end{proof}
+
+\begin{defn}[Monotone Sequence]
+A sequence $\{x_n\}$ is \textit{monotone increasing} if $x_{n+1} \geq x_n$ for all $n$, \textit{strictly increasing} if $x_{n+1} > x_n$, and analogously for decreasing.
+\end{defn}
+
+\begin{thm}[Monotone Convergence Theorem]
+A monotone bounded sequence converges. Specifically: (1) A monotone increasing sequence bounded above converges to its supremum. (2) A monotone decreasing sequence bounded below converges to its infimum.
+\end{thm}
+
+\begin{thm}[Equivalent Convergence Statements]
+    The following are all equivalent. (1) The sequence $\{x_n\}$ converges, (2) the t-tail $\{x_{n+t}\}$ converges $\forall t$, (3) there $\exists t$, s.t. the t-tail converges. If all of them converge, they all have the same limit.
+\end{thm}
+
+\begin{thm}[Bolzano--Weierstra\ss]
+Every bounded sequence has a convergent subsequence.
+\end{thm}
+\begin{proof}
+Every sequence has a monotone subsequence (see the peak-point argument below). A bounded monotone subsequence converges by the Monotone Convergence Theorem.
+\end{proof}
+
+\begin{thm}[Squeeze Theorem]
+    Let $\{a_n\}$, $\{b_n\}$, and $\{c_n\}$ be sequences with $a_n \le b_n \le c_n, \forall n$. Let $\{a_n\}$ and $\{c_n\}$ converge, with $\lim _{n \to \infty} a_n = \lim _{n \to \infty} c_n = L$. Then $\{b_n\}$ converges and its limit is $L$ as well.
+\end{thm}
+
+\begin{thm}[Sequence Arithmetic]
+Let $\{x_n\} \to x$ and $\{y_n\} \to y$. Then (1) $\{x_n + y_n\} \to x+y$, (2) $\{x_n - y_n\} \to x-y$, (3) $\{x_n \cdot y_n\} \to xy$, (4) $\{x_n / y_n\} \to x/y, \forall y_n \neq 0$. 
+\end{thm}
+
+\begin{proof}
+    (1) and (2) are obvious. (3) We're effectively trying to minimize $x_ny_n - xy$, so we separate into pieces that we know exactly how to minimize (i.e. $x_n - x$). So separate into $x_n(y_n - y) + y(x_n - x)$. Triangle inequality gets us $|x_ny_n - xy| \le |x_n||y_n - y| + |y||x_n - x|$. Now $x_n\to x$ and $y_n\to y$, so both sequences are bounded; choose $K>0$ with $|x_n|,|y_n|,|x|,|y|<K$ for all $n$. Then $|x_ny_n-xy|\le |x_n||y_n-y|+|y||x_n-x|<K|y_n-y|+K|x_n-x|$. Given $\varepsilon>0$, choose $N$ so that for $n\ge N$ we have $|x_n-x|,|y_n-y|<\varepsilon/(2K)$, hence $|x_ny_n-xy|<\varepsilon$.
+\end{proof}
+
+\begin{thm}[Every Sequence Has a Monotone Subsequence]
+Every sequence $\{x_n\}$ contains a monotone subsequence.
+\end{thm}
+\begin{proof}
+Call $n$ a \textit{peak} if $x_m \leq x_n$ for all $m \geq n$.
+
+\noindent\textit{Case 1: infinitely many peaks.} Let $n_1 < n_2 < \cdots$ be all peaks. Then $x_{n_{k+1}} \leq x_{n_k}$ (since $n_k$ is a peak and $n_{k+1} > n_k$), giving a monotone decreasing subsequence.
+
+\noindent\textit{Case 2: finitely many peaks.} Let $N$ be the last peak. Start with any $n_1 > N$; since $n_1$ is not a peak there exists $n_2 > n_1$ with $x_{n_2} > x_{n_1}$. Since $n_2 > N$ is also not a peak, iterate to get a strictly increasing subsequence.
+\end{proof}
+
+\begin{defn}[Cauchy Sequence]
+A sequence $\{x_n\}$ is \textit{Cauchy} if for every $\epsilon > 0$ there exists $N$ such that whenever $m, n > N$, $|x_m - x_n| < \epsilon$.
+\end{defn}
+
+\begin{thm}[Cauchy IFF HW proof]
+A sequence of real numbers converges if and only if it is Cauchy.
+\end{thm}
+\begin{proof}
+$(\Rightarrow)$ Suppose $x_n \to \ell$. Given $\epsilon > 0$, choose $N$ so that $|x_n - \ell| < \epsilon/2$ for all $n > N$. For $m, n > N$:
+\[
+|x_m - x_n| \leq |x_m - \ell| + |\ell - x_n| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+\]
+$(\Leftarrow)$ Suppose $\{x_n\}$ is Cauchy. Taking $\epsilon = 1$, choose $N$ so that $|x_n - x_N| < 1$ for all $n > N$, giving $|x_n| < |x_N| + 1$. Thus $\{x_n\}$ is bounded by $\max\{|x_1|, \ldots, |x_N|, |x_N|+1\}$. By Bolzano--Weierstra\ss\ there is a convergent subsequence $x_{n_k} \to \ell$. Given $\epsilon > 0$, choose $N_1$ so that $|x_m - x_n| < \epsilon/2$ for $m, n > N_1$, and $N_2$ so that $|x_{n_k} - \ell| < \epsilon/2$ for $k > N_2$. For $n > N = \max(N_1, N_2)$ pick $k$ with $n_k > N$:
+\[
+|x_n - \ell| \leq |x_n - x_{n_k}| + |x_{n_k} - \ell| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.\qedhere
+\]
+\end{proof}
+
+\begin{thm}[Cauchy Product]
+    Let $\sum a_n = A$ and $\sum b_n = B$ with at least one converging absolutely. Define $c_n = \sum_{k=1}^n a_k b_{n+1-k}$. Then $\sum c_n = AB$.
+\end{thm}
+
+\begin{defn}[Limsup and Liminf]
+For a bounded sequence $\{x_n\}$:
+\[
+\limsup_{n\to\infty} x_n = \lim_{i\to\infty} \sup_{n \geq i} x_n, \qquad \liminf_{n\to\infty} x_n = \lim_{i\to\infty} \inf_{n \geq i} x_n.
+\]
+\end{defn}
+
+\begin{thm}
+A bounded sequence converges if and only if $\limsup x_n = \liminf x_n$, in which case the common value is the limit.
+\end{thm}
+
+\begin{thm}
+Let $\{x_n\}$ and $\{y_n\}$ be bounded sequences with $x_n \leq y_n$ for all $n$. Then
+\[
+\limsup x_n \leq \limsup y_n \quad \text{and} \quad \liminf x_n \leq \liminf y_n.
+\]
+\end{thm}
+\begin{proof}
+Fix $i$. For all $j \geq i$, $x_j \leq y_j \leq \sup_{n \geq i} y_n$, so taking the supremum over $j \geq i$ gives $\sup_{j \geq i} x_j \leq \sup_{n \geq i} y_n$. Let $i \to \infty$ to get $\limsup x_n \leq \limsup y_n$. The liminf inequality is symmetric: $\inf_{n \geq i} x_n \leq x_j \leq y_j$ for all $j \geq i$, so $\inf_{n \geq i} x_n$ is a lower bound for $\{y_j : j \geq i\}$, giving $\inf_{n \geq i} x_n \leq \inf_{j \geq i} y_j$. Let $i \to \infty$.
+\end{proof}
+
+\begin{thm}
+Let $\{x_n\}$ and $\{y_n\}$ be bounded sequences. Then $\{x_n + y_n\}$ is bounded and
+\[
+\liminf x_n + \liminf y_n \leq \liminf(x_n + y_n).
+\]
+\end{thm}
+\begin{proof}
+For the boundedness: $|x_n + y_n| \leq |x_n| + |y_n| \leq L_1 + L_2$. For the liminf inequality: for any index $i$ and all $j \geq i$, $x_j + y_j \geq \inf_{n \geq i} x_n + \inf_{n \geq i} y_n$. Take the infimum over $j \geq i$, then let $i \to \infty$.
+\end{proof}
+
+
+
+\subsection{Series}
+
+\begin{defn}[Series and Convergence]
+Given a sequence $\{a_n\}$, the \textit{series} $\sum_{n=1}^\infty a_n$ has \textit{partial sums} $s_n = \sum_{k=1}^n a_k$. The series \textit{converges} if $\{s_n\}$ converges; otherwise it \textit{diverges}.
+\end{defn}
+
+\begin{defn}[Absolute and Conditional Convergence]
+A series $\sum a_n$ is \textit{absolutely convergent} if $\sum |a_n|$ converges, and \textit{conditionally convergent} if it converges but $\sum |a_n|$ diverges.
+\end{defn}
+
+\begin{thm}[Ratio Test]
+Let $\sum a_n$ be a series with positive terms. If $\lim_{n\to\infty} \frac{a_{n+1}}{a_n} = r$, then the series converges absolutely if $r < 1$ and diverges if $r > 1$. (Inconclusive if $r = 1$.)
+\end{thm}
+
+\begin{thm}[Direct Comparison Test]
+If $0 \leq a_n \leq b_n$ for all $n$, then $\sum b_n$ convergent $\Rightarrow$ $\sum a_n$ convergent, and $\sum a_n$ divergent $\Rightarrow$ $\sum b_n$ divergent.
+\end{thm}
+
+\begin{thm}[Limit Comparison Test]
+Let $a_n > 0$ and $b_n > 0$ for all $n$. If $0 < \lim_{n\to\infty} \frac{a_n}{b_n} < \infty$, then $\sum a_n$ and $\sum b_n$ either both converge or both diverge.
+\end{thm}
+\begin{proof}
+Let $\lim \frac{a_n}{b_n} = \ell$ with $0 < \ell < \infty$. Take $\epsilon = \ell/2$. Then there exists $N$ such that for all $n \geq N$,
+\[
+\frac{\ell}{2} < \frac{a_n}{b_n} < \frac{3\ell}{2},
+\]
+i.e.\ $\frac{\ell}{2} b_n < a_n < \frac{3\ell}{2} b_n$. If $\sum b_n$ converges, then $a_n < \frac{3\ell}{2} b_n$ gives $\sum a_n$ convergent by direct comparison. If $\sum b_n$ diverges, then $\frac{\ell}{2} b_n < a_n$ gives $\sum a_n$ divergent. By swapping $a_n$ and $b_n$ (using $b_n/a_n \to 1/\ell$) the same argument applies in the other direction.
+\end{proof}
+
+\begin{thm}[Alternating Series Test]
+If $x_n > 0$, $x_n$ is decreasing, and $x_n \to 0$, then $\sum (-1)^n x_n$ converges.
+\end{thm}
+
+\begin{thm}[p-Series]
+$\sum_{n=1}^\infty \frac{1}{n^p}$ converges if $p > 1$ and diverges if $p \leq 1$.
+\end{thm}
+
+\begin{thm}[Root Test]
+    Let $\sum x_n$ be a series and $L = \limsup \sqrt[n]{|x_n|}$. Then $\sum x_n$ converges absolutely if $L < 1$ and diverges if $L > 1$.
+\end{thm}
+
+\begin{thm}[Rearrangement]
+    Let $\sum x_n$ converge absolutely to $L$ and $\sigma: \bf N \to \bf N$ be a bijection. Then $\sum x_{\sigma(n)}$ converges absolutely to $L$. If instead $\sum x_n$ satisfies the alternating series test but is not absolutely convergent, then for any $L \in \bf R$ there exists a rearrangement summing to $L$.
+\end{thm}
+
+
+
+\subsection{Continuity}
+
+\begin{defn}[Continuity at a Point]
+A function $f : D \to \mathbb{R}$ is \textit{continuous at} $c \in D$ if for every $\epsilon > 0$ there exists $\delta > 0$ such that whenever $x \in D$ and $|x - c| < \delta$, we have $|f(x) - f(c)| < \epsilon$.
+\end{defn}
+
+\begin{thm}[Sequence Definition of Continuity]
+$f$ is continuous at $c$ if and only if for every sequence $x_n \to c$ in $D$, $f(x_n) \to f(c)$.
+\end{thm}
+
+\begin{thm}[Continuous Functions on Rationals]
+Let $f, g : \mathbb{R} \to \mathbb{R}$ be continuous with $f(r) = g(r)$ for every $r \in \mathbb{Q}$. Then $f(x) = g(x)$ for all $x \in \mathbb{R}$.
+\end{thm}
+\begin{proof}
+By the density of $\mathbb{Q}$ in $\mathbb{R}$, for any $x \in \mathbb{R}$ there exists a sequence of rationals $r_n \to x$. Then $f(x) = \lim f(r_n) = \lim g(r_n) = g(x)$.
+\end{proof}
+
+\begin{defn}[Uniform Continuity]
+$f : D \to \mathbb{R}$ is \textit{uniformly continuous} on $D$ if for every $\epsilon > 0$ there exists $\delta > 0$ such that $|x - y| < \delta$ implies $|f(x) - f(y)| < \epsilon$ for \emph{all} $x, y \in D$.
+\end{defn}
+
+\begin{defn}[Lipschitz Continuity]
+$f : D \to \mathbb{R}$ is \textit{Lipschitz continuous} on $D$ with constant $K$ if $|f(x) - f(y)| \leq K|x - y|$ for all $x, y \in D$.
+\end{defn}
+
+\begin{thm}
+Lipschitz continuity $\Rightarrow$ uniform continuity $\Rightarrow$ continuity. Neither implication reverses in general.
+\end{thm}
+
+\begin{thm}[$f(x) = 1/x$ on $(c, \infty)$]
+For any $c > 0$, $f(x) = 1/x$ is Lipschitz on $(c, \infty)$ with constant $1/c^2$, but is not Lipschitz on $(0, \infty)$.
+\end{thm}
+\begin{proof}
+On $(c, \infty)$: $|f(a) - f(b)| = \frac{|a-b|}{ab} \leq \frac{|a-b|}{c^2}$, so $K = 1/c^2$ works. On $(0,\infty)$: suppose for contradiction that $|f(a)-f(b)| \leq L|a-b|$ for all $a, b > 0$. Take $a = 1/n$, $b = 1/(2n)$. Then $|f(a)-f(b)| = n$ and $|a - b| = 1/(2n)$, so $\frac{|f(a)-f(b)|}{|a-b|} = 2n^2 \to \infty$, contradicting any fixed $L$.
+\end{proof}
+
+\begin{thm}[Intermediate Value Theorem (IVT)]
+If $f : [a,b] \to \mathbb{R}$ is continuous and $y$ is between $f(a)$ and $f(b)$, then there exists $c \in [a,b]$ with $f(c) = y$.
+\end{thm}
+
+\begin{thm}[Extreme Value Theorem (EVT)]
+If $f : [a,b] \to \mathbb{R}$ is continuous, then $f$ attains its maximum and minimum on $[a,b]$.
+\end{thm}
+
+\begin{thm}[Impossible Bijection from compact to open]
+    There is no bijection $f:[0,1]\to(0,1)$ that is continuous.
+\end{thm}
+\begin{proof}
+    Suppose $f$ is continuous and bijective. By EVT, $f$ attains its maximum at some $x_0$, with value $y_0 = f(x_0) \in (0,1)$. But $(0,1)$ has no maximum: $\frac{y_0+1}{2} > y_0$ lies in $(0,1)$, and by surjectivity there exists $x_1$ with $f(x_1) = \frac{y_0+1}{2} > y_0$, contradicting maximality.
+\end{proof}
+
+\begin{thm}[Monotone Injective Functions are Monotone]
+Let $f : [0,1] \to [0,1]$ be continuous such that for each $y \in [0,1]$ there is at most one $x$ with $f(x) = y$. Then $f$ is monotone.
+\end{thm}
+\begin{proof}
+Suppose $f$ is not monotone. Then there exist $x_0 < x_1 < x_2$ forming a local maximum or minimum. WLOG $f(x_0) < f(x_1) > f(x_2)$. Set $a = \min(f(x_0), f(x_2))$ and choose $b$ with $a < b < f(x_1)$. By IVT on $[x_0, x_1]$ there exists $c_1 \in (x_0, x_1)$ with $f(c_1) = b$. By IVT on $[x_1, x_2]$ there exists $c_2 \in (x_1, x_2)$ with $f(c_2) = b$. Since $c_1 \neq c_2$, this contradicts injectivity.
+\end{proof}
+
+\begin{thm}[Equivalence of Symmetric and Two-Sided Continuity Conditions]
+Let $f : \mathbb{R} \to \mathbb{R}$ and $x \in \mathbb{R}$. Consider:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\lim_{h \to 0} |f(x+h) - f(x)| = 0$
+  \item $\lim_{h \to 0} |f(x+h) - f(x-h)| = 0$
+\end{enumerate}
+Then (1) $\Leftrightarrow$ $f$ is continuous at $x$; (1) $\Rightarrow$ (2); and (2) $\not\Rightarrow$ (1).
+\end{thm}
+\begin{proof}
+(1) $\Leftrightarrow$ continuity: Direct restatement of the $\epsilon$-$\delta$ definition with $t = x + h$.
+
+\noindent(1) $\Rightarrow$ (2): By the triangle inequality, $|f(x+h) - f(x-h)| \leq |f(x+h) - f(x)| + |f(x) - f(x-h)|$. As $h \to 0$ both terms go to 0 (the second by replacing $h$ with $-h$ in condition (1)).
+
+\noindent(2) $\not\Rightarrow$ (1): Let $f(x) = 1$ if $x = 0$ and $f(x) = 0$ otherwise. For $h \neq 0$, $f(h) = f(-h) = 0$, so $\lim_{h\to 0}|f(h) - f(-h)| = 0$ and (2) holds at $x=0$. But $\lim_{h\to 0}|f(h)-f(0)| = 1 \neq 0$, so (1) fails.
+\end{proof}
+
+\subsection{Differentiation}
+
+\begin{defn}[Derivative]
+Let $f : I \to \mathbb{R}$ and $c \in I$. The \textit{derivative} of $f$ at $c$ is
+\[
+f'(c) = \lim_{x \to c} \frac{f(x) - f(c)}{x - c},
+\]
+provided the limit exists. If it does, $f$ is \textit{differentiable at} $c$.
+\end{defn}
+
+\begin{thm}[Chain Rule]
+If $g$ is differentiable at $c$ and $f$ is differentiable at $g(c)$, then $(f \circ g)'(c) = f'(g(c)) \cdot g'(c)$.
+\end{thm}
+
+\begin{thm}[Inverse Function Derivative]
+Let $f : I_1 \to I_2$ be a bijection with inverse $g : I_2 \to I_1$. If $f$ is differentiable at $c$ with $f'(c) \neq 0$, and $g$ is differentiable at $f(c)$, then
+\[
+g'(f(c)) = \frac{1}{f'(c)}.
+\]
+\end{thm}
+\begin{proof}
+Differentiate $g(f(x)) = x$ at $x = c$ using the chain rule: $g'(f(c)) \cdot f'(c) = 1$.
+\end{proof}
+
+\begin{thm}[Zero Derivative Implies Constant]
+Let $f : \mathbb{R} \to \mathbb{R}$ satisfy $|f(x) - f(y)| \leq (x-y)^2$ for all $x, y$. Then $f$ is constant.
+\end{thm}
+\begin{proof}
+From the condition, $\left|\frac{f(x)-f(y)}{x-y}\right| \leq |x-y|$. As $x \to y$, the right side goes to 0, so by the squeeze theorem $f'(y) = 0$ for all $y$. A function with identically zero derivative on $\mathbb{R}$ is constant.
+\end{proof}
+\begin{thm}
+Let $f'(c)>0$ and $f$ continuous in some interval about $c$. Then there is a $\delta>0$
+so that if $c<x<c+\delta$ then $f(c)<f(x)$ while if $c-\delta<x<c$ then $f(x)<f(c)$.
+\end{thm}
+
+\begin{proof}
+Let’s start by looking at the $x>c$ part. Assume there is no such $\delta$. Then for each
+positive integer $n$ there must be an $x_n$ with $c<x_n<c+1/n$ with $f(x_n)\le f(c)$. But then
+the difference quotient $\frac{f(x_n)-f(c)}{x_n-c}\le 0$, and since the derivative is the limit of the difference
+quotients, the derivative at $c$ would have to be $\le 0$. A similar result follows if there is no $\delta$
+that works for $x<c$. So, to add, if $f(c)$ is a relative minimum or relative maximum, then $f'(c)=0$. A
+point where the derivative is zero is called a critical point of the function.
+\end{proof}
+
+\begin{thm}[Rolle's Theorem]
+    Let $f(x)$ be continuous on a closed interval $[a,b]$, and differentiable on the open interval $(a,b)$. Let $f(a) = f(b)$, then $\exists c \in (a,b)$ s.t. $f'(c) = 0$.
+\end{thm}
+
+\begin{proof}
+Since $f$ is continuous on the closed interval $[a, b]$, $f$ achieves a minimum value $m$
+and a maximum value $M$ by the Extreme Value Theorem. If $m = M = f(a) = f(b)$ then
+the function must be a constant, and the derivative is zero everywhere. Otherwise either
+$M > f(a)$ or $m < f(a)$ or both. Then this max (min) must occur at some point $c$ different
+from $a$ or $b$. Then by the prior theorem, $f'(c) = 0$.
+\end{proof}
+
+\begin{thm}[Mean Value Theorem (MVT)]
+If $f : [a,b] \to \mathbb{R}$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then there exists $c \in (a,b)$ with
+\[
+f'(c) = \frac{f(b) - f(a)}{b - a}.
+\]
+\end{thm}
+
+\begin{thm}[Cauchy's Generalized MVT]
+If $f, g$ are continuous on $[a,b]$ and differentiable on $(a,b)$, then there exists $p \in (a,b)$ with
+\[
+f'(p)(g(b) - g(a)) = g'(p)(f(b) - f(a)).
+\]
+\end{thm}
+
+\begin{ex}
+    \textit{Suppose $f$ and $g$ are
+differentiable functions defined on some interval $(a,b)$ with $c \in (a,b)$.
+Suppose that $f(c) = g(c) = 0$ and $g'(x) \neq 0$ if $x \neq c$, and that $
+\displaystyle \lim_{x\to c}\frac{f'(x)}{g'(x)}$ exists. Then show that $
+\displaystyle \lim_{x\to c} \frac{f(x)}{g(x)} = \lim_{x\to c} \frac{f'(x)}{g'(x)}$.}
+\end{ex}
+\begin{proof}
+    Since $f(c) = g(c) = 0$, observe that for $x \neq c$:
+$\frac{f(x)}{g(x)} = \frac{f(x) - f(c)}{g(x) - g(c)}.$
+By Cauchy's generalized Mean Value Theorem, there exists a single point $p$ between $c$ and $x$ such that:
+$f'(p)(g(x) - g(c)) = g'(p)(f(x) - f(c)).$
+Since $f(c) = g(c) = 0$, this simplifies to $f'(p) \cdot g(x) = g'(p) \cdot f(x)$, so
+$\frac{f(x)}{g(x)} = \frac{f'(p)}{g'(p)}$
+where $g'(p) \neq 0$ since $p \neq c$. As $x \to c$, since $p$ is between
+$c$ and $x$, by the squeeze theorem $p \to c$ as well. Thus,
+$\lim_{x \to c}\frac{f(x)}{g(x)} = \lim_{p\to c}\frac{f'(p)}{g'(p)} = \lim_{x\to c}\frac{f'(x)}{g'(x)}.$
+
+\end{proof}
+
+\begin{thm}[L'H\^opital's Rule]
+Suppose $f, g$ are differentiable on an interval containing $c$, with $f(c) = g(c) = 0$, $g'(x) \neq 0$ for $x \neq c$, and $\lim_{x \to c} \frac{f'(x)}{g'(x)}$ exists. Then $\lim_{x \to c} \frac{f(x)}{g(x)} = \lim_{x \to c} \frac{f'(x)}{g'(x)}.$
+\end{thm}
+\begin{proof}
+For $x \neq c$, $\frac{f(x)}{g(x)} = \frac{f(x) - f(c)}{g(x) - g(c)}$. By Cauchy's generalized MVT there exists $p$ between $c$ and $x$ with $\frac{f(x)-f(c)}{g(x)-g(c)} = \frac{f'(p)}{g'(p)}$. As $x \to c$, since $p$ lies between $c$ and $x$, we have $p \to c$, so $\frac{f(x)}{g(x)} = \frac{f'(p)}{g'(p)} \to \lim_{x\to c} \frac{f'(x)}{g'(x)}$.
+\end{proof}
+
+\begin{thm}[Inverse Function Theorem] For single-variable functions, if $f$ is continuously differentiable with a nonzero derivative at $a$, then $f$ at a minimum is injective in the neighborhood of $a$, the inverse is continuously differentiable near $b = f(a)$, and the derivative of the inverse function at $b$ is $(f^{-1} )'(b) = \frac{1}{f'(a)} = \frac{1}{f'(f^{-1} (b))}$.
+\end{thm}
+
+\begin{thm}[Continuity Theorem]
+    Let $f$ be defined on an interval $(a,b)$ with $x_0 \in (a,b)$. Then $f$ is differentiable at $x_0$ if and only if there is a function $f^*$ (which depends on $f$ and on $x_0$) such that $f(x) = f(x_0) + f^*(x)(x - x_0)$ with $f^*$ defined on $(a,b)$ and continuous at $x_0$, with $f^*(x_0) = f'(x_0)$.
+\end{thm}
+
+\begin{proof}
+    We have already shown that if $f$ is differentiable at $x_0$ then such an $f^*$ exists and has the required properties. On the other hand, if $f^*$ exists with the given properties, then $\lim_{x \to x_0} \frac{f(x)-f(x_0)}{x-x_0} = \lim_{x \to x_0} \frac{f^*(x)(x-x_0)}{x-x_0} = \lim_{x \to x_0} f^*(x) = f^*(x_0) = f'(x_0)$ because $f^*$ is continuous at $x_0$.
+\end{proof}
+
+\begin{defn}[Log/Exp]
+Define $\ln(x) = \int_1^x \frac{1}{t}\,dt$; then $\ln(1)=0$, $\ln'=1/x$, $\ln(xy)=\ln(x)+\ln(y)$, $\ln(x^q)=q\ln(x)$, bijective $(0,\infty)\to\mathbb{R}$. Its inverse $\exp$ satisfies $\exp(0)=1$, $\exp'=\exp$, $\exp(x+y)=\exp(x)\exp(y)$, bijective $\mathbb{R}\to(0,\infty)$. For $x>0$, $y\in\mathbb{R}$: $x^y=e^{y\ln x}$.
+\end{defn}
+
+\begin{thm}[Derivative Rules]
+Let $f,g$ be differentiable at $x_0$ and $c\in\mathbb{R}$. Then (1) $(cf+g)'(x_0)=cf'(x_0)+g'(x_0)$, (2) $(fg)'(x_0)=f'(x_0)g(x_0)+f(x_0)g'(x_0)$, (3) if $g(x)\neq0$ then $\left(\frac{f}{g}\right)'(x_0)=\frac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{[g(x_0)]^2}$, and (4) $(g\circ f)'(x_0)=g'(f(x_0))f'(x_0)$.
+\end{thm}
+
+\begin{proof}
+    Since $f,g$ are differentiable at $x_0$, there exist functions $f^*,g^*$ continuous at $x_0$ such that $f(x)=f(x_0)+f^*(x)(x-x_0)$ and $g(x)=g(x_0)+g^*(x)(x-x_0)$ with $f^*(x_0)=f'(x_0)$ and $g^*(x_0)=g'(x_0)$. For (1), $(cf+g)(x)=[cf(x_0)+g(x_0)]+[cf^*(x)+g^*(x)](x-x_0)$ so derivative is $cf'(x_0)+g'(x_0)$. For (2), expanding $(fg)(x)$ and factoring $(x-x_0)$ gives coefficient $f(x_0)g^*(x)+g(x_0)f^*(x)+f^*(x)g^*(x)(x-x_0)$, yielding $f'(x_0)g(x_0)+f(x_0)g'(x_0)$. For (3), $\frac{f(x)}{g(x)}-\frac{f(x_0)}{g(x_0)}=\frac{f(x)g(x_0)-f(x_0)g(x)}{g(x)g(x_0)}$ which becomes $[f^*(x)g(x_0)-f(x_0)g^*(x)](x-x_0)/(g(x)g(x_0))$, giving the quotient rule. For (4), letting $y=f(x)$ and using $g(y)-g(y_0)=g^*(y)(y-y_0)$ with $y-y_0=f^*(x)(x-x_0)$ gives $g(f(x))-g(f(x_0))=[g^*(f(x))f^*(x)](x-x_0)$, so the derivative is $g'(f(x_0))f'(x_0)$.
+\end{proof}
+
+\subsection{Riemann Integration}
+
+\begin{defn}[Partition and Darboux Sums]
+A \textit{partition} $P = \{x_0, x_1, \ldots, x_n\}$ of $[a,b]$ satisfies $a = x_0 < x_1 < \cdots < x_n = b$. For $f$ bounded on $[a,b]$, set $m_k = \inf_{[x_{k-1},x_k]} f$ and $M_k = \sup_{[x_{k-1},x_k]} f$. The \textit{lower} and \textit{upper Darboux sums} are
+\[
+L(P, f) = \sum_{k=1}^n m_k \Delta x_k, \qquad U(P, f) = \sum_{k=1}^n M_k \Delta x_k.
+\]
+\end{defn}
+
+\begin{defn}[Riemann Integrability]
+$f$ is \textit{Riemann integrable} on $[a,b]$, written $f \in \mathcal{R}[a,b]$, if for every $\epsilon > 0$ there exists a partition $P$ with $U(P,f) - L(P,f) < \epsilon$. The common value $\int_a^b f = \sup_P L(P,f) = \inf_P U(P,f)$.
+\end{defn}
+
+\begin{thm}[Continuous functions are integrable]
+If $f$ is continuous on $[a,b]$ then $f \in \mathcal{R}[a,b]$.
+\end{thm}
+
+\begin{thm}[Single Point Modifications]
+Let $f, g : [a,b] \to \mathbb{R}$ agree on $(0,1]$ (possibly differing at $0$). If $f \in \mathcal{R}[0,1]$ then $g \in \mathcal{R}[0,1]$ and $\int_0^1 f = \int_0^1 g$.
+\end{thm}
+\begin{proof}
+The functions can differ only on an interval $[0, x_0]$ of width $\Delta x_0$. Both are bounded by some $M$. Thus $|U(P,f) - U(P,g)| \leq 2M\Delta x_0$ and $|L(P,f) - L(P,g)| \leq 2M\Delta x_0$. Given $\varepsilon > 0$, choose $P$ with $U(P,f) - L(P,f) < \varepsilon/2$ and $\Delta x_0 < \varepsilon/(8M)$. Then $U(P,g) - L(P,g) \leq (U(P,f) + 2M\Delta x_0) - (L(P,f) - 2M\Delta x_0) < \varepsilon$.
+\end{proof}
+
+\begin{thm}[Popcorn Function is Integrable]
+Define $f : [0,1] \to \mathbb{R}$ by $f(x) = 1/k$ if $x = m/k$ in lowest terms, and $f(x) = 0$ if $x$ is irrational. Then $f \in \mathcal{R}[0,1]$ and $\int_0^1 f = 0$.
+\end{thm}
+\begin{proof}
+Given $\epsilon > 0$, the set $S = \{x : f(x) \geq \epsilon\}$ consists of rationals $m/k$ with $k \leq 1/\epsilon$, a finite set of size $N$. Place intervals of width $\epsilon/N$ around each point of $S$; their total length is at most $\epsilon$. On these, $f \leq 1$, contributing at most $\epsilon$ to $U(P,f)$. On remaining subintervals, $f < \epsilon$ everywhere, contributing at most $\epsilon$ to $U(P,f)$. So $U(P,f) < 2\epsilon$. Since every subinterval contains irrationals where $f = 0$, $L(P,f) = 0$. Thus $U(P,f) - L(P,f) < 2\epsilon$, and $\int_0^1 f = 0$.
+\end{proof}
+
+\begin{thm}[Mean Value Theorem for Integrals]
+If $f : [a,b] \to \mathbb{R}$ is continuous, there exists $c \in [a,b]$ with $\int_a^b f = f(c)(b-a)$.
+\end{thm}
+\begin{proof}
+By EVT, $f$ has minimum $m$ and maximum $M$ on $[a,b]$. Then $m(b-a) \leq \int_a^b f \leq M(b-a)$, so $m \leq \frac{1}{b-a}\int_a^b f \leq M$. By IVT, $f$ attains the value $\frac{1}{b-a}\int_a^b f$ at some $c \in [a,b]$.
+\end{proof}
+
+\begin{thm}[Fundamental Theorem of Calculus (FTC)]
+Let $f \in \mathcal{R}[a,b]$. Define $F(x) = \int_a^x f$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $F$ is continuous on $[a,b]$, and if $f$ is continuous at $c \in [a,b]$, then $F'(c) = f(c)$.
+  \item If $G' = f$ on $[a,b]$, then $\int_a^b f = G(b) - G(a)$.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}[Integrals under Linear Substitution]
+Let $f \in \mathcal{R}[a,b]$, $\alpha > 0$, $\beta \in \mathbb{R}$, and $I = \left[\frac{a-\beta}{\alpha}, \frac{b-\beta}{\alpha}\right]$. Define $g(x) = f(\alpha x + \beta)$ on $I$. Then $g \in \mathcal{R}(I)$.
+\end{thm}
+\begin{proof}
+For any partition $P$ of $[a,b]$ with points $y_k$, define $x_k = (y_k - \beta)/\alpha$ to get a partition $Q$ of $I$. Since $\alpha > 0$ the substitution is strictly increasing, so $\inf_{[x_{k-1},x_k]} g = \inf_{[y_{k-1},y_k]} f$ and $\Delta x_k = \Delta y_k / \alpha$. Thus $U(Q,g) - L(Q,g) = \frac{1}{\alpha}(U(P,f)-L(P,f))$. Given $\epsilon > 0$, choose $P$ with $U(P,f)-L(P,f) < \alpha\epsilon$.
+\end{proof}
+
+\begin{thm}[$\int_a^b (f(x))^n dx$ and the Sup Norm]
+Let $f : [a,b] \to \mathbb{R}$ be positive and continuous with maximum $M$. Then
+\[
+\lim_{n\to\infty} \left(\int_a^b (f(x))^n \, dx\right)^{1/n} = M = \sup f.
+\]
+\end{thm}
+\begin{proof}
+Upper bound: $({\int_a^b f^n})^{1/n} \leq (M^n(b-a))^{1/n} = M(b-a)^{1/n} \to M$.
+Lower bound: $f$ attains $M$ at some $x_M$. For any $r \in (0,M)$ there is an interval $[c,d]$ where $f \geq M - r$. Then $(\int_a^b f^n)^{1/n} \geq (M-r)^n(d-c))^{1/n} = (M-r)(d-c)^{1/n} \to M-r$. Since $r$ is arbitrary, by the squeeze theorem the limit is $M$.
+\end{proof}
+
+\subsection{Sequences and Series of Functions}
+
+\begin{defn}[Pointwise Convergence]
+A sequence of functions $\{f_n\}$ on a set $S$ \textit{converges pointwise} to $f$ if for every $x \in S$, $\lim_{n\to\infty} f_n(x) = f(x)$.
+\end{defn}
+
+\begin{defn}[Uniform Convergence]
+$\{f_n\}$ \textit{converges uniformly} to $f$ on $S$ if for every $\epsilon > 0$ there exists $N$ such that for all $n > N$ and \emph{all} $x \in S$, $|f_n(x) - f(x)| < \epsilon$.
+\end{defn}
+
+\begin{thm}[Uniform Convergence Preserves Continuity]
+If each $f_n$ is continuous on $S$ and $f_n \to f$ uniformly, then $f$ is continuous on $S$.
+\end{thm}
+\begin{proof}
+Let $x_0 \in S$ and $\epsilon > 0$. Choose $N$ so that $|f_n(x) - f(x)| < \epsilon/3$ for all $x \in S$ and $n > N$. Fix such an $n$; since $f_n$ is continuous at $x_0$, choose $\delta > 0$ so that $|x - x_0| < \delta$ implies $|f_n(x) - f_n(x_0)| < \epsilon/3$. Then
+\[
+|f(x) - f(x_0)| \leq |f(x) - f_n(x)| + |f_n(x) - f_n(x_0)| + |f_n(x_0) - f(x_0)| < \frac{\epsilon}{3} + \frac{\epsilon}{3} + \frac{\epsilon}{3} = \epsilon.
+\]\end{proof}
+
+
+\begin{thm}[Uniform Limit and Integration]
+If $f_n \in \mathcal{R}[a,b]$ and $f_n \to f$ uniformly, then $f \in \mathcal{R}[a,b]$ and $\int_a^b f_n \to \int_a^b f$.
+\end{thm}
+\begin{proof}
+Given $\epsilon > 0$, choose $N$ so that $|f_n(x) - f(x)| < \epsilon/(3(b-a))$ for all $x$ and $n > N$. For any partition $P$ and $n > N$, on each subinterval $\sup f - \inf f \leq \sup f_n - \inf f_n + 2\epsilon/(3(b-a))$, so
+\[
+U(P, f) - L(P, f) \leq U(P, f_n) - L(P, f_n) + \frac{2\epsilon}{3}.
+\]
+Since $f_n \in \mathcal{R}[a,b]$, choose $P$ with $U(P,f_n) - L(P,f_n) < \epsilon/3$, giving $U(P,f) - L(P,f) < \epsilon$, so $f \in \mathcal{R}[a,b]$. For the integral, $\left|\int_a^b f_n - \int_a^b f\right| \leq \int_a^b |f_n - f| < \frac{\epsilon}{3(b-a)}(b-a) < \epsilon$.
+\end{proof}
+
+
+
+\begin{thm}[Sum of Uniform Limits]
+If $f_n \to f$ and $g_n \to g$ both uniformly on $S$, then $f_n + g_n \to f + g$ uniformly on $S$.
+\end{thm}
+\begin{proof}
+Given $\epsilon > 0$, choose $N_1$ and $N_2$ such that $|f_n - f| < \epsilon/2$ for $n > N_1$ and $|g_n - g| < \epsilon/2$ for $n > N_2$. For $n > \max(N_1, N_2)$: $|(f_n + g_n) - (f+g)| \leq |f_n - f| + |g_n - g| < \epsilon$.
+\end{proof}
+
+\begin{defn}[Convergence in the Mean (l.i.m.)]
+Let $f_n, f \in \mathcal{R}[a,b]$. We say $f_n$ \textit{converges in the mean} to $f$, written $\text{l.i.m.}_{n\to\infty} f_n = f$, if
+\[
+\lim_{n\to\infty} \int_a^b (f_n - f)^2 = 0.
+\]
+\end{defn}
+
+\begin{thm}[Uniform Convergence Implies Convergence in Mean]
+If $f_n \to f$ uniformly on $[a,b]$, $\text{l.i.m.}_{n\to\infty} f_n = f$.
+\end{thm}
+\begin{proof}
+Given $\epsilon > 0$, choose $N$ such that $|f_n(x) - f(x)| < \sqrt{\epsilon/(b-a)}$ for all $n > N$ and all $x$. Then $\int_a^b (f_n - f)^2 \leq \int_a^b \frac{\epsilon}{b-a} dx = \epsilon$.
+\end{proof}
+
+\begin{thm}[Lipschitz Uniform Limit is Lipschitz]
+If $f_n : S \to \mathbb{R}$ are all Lipschitz with the same constant $K$ and $f_n \to f$ pointwise, then $f$ is Lipschitz with constant $K$.
+\end{thm}
+\begin{proof}
+For any $x, y \in S$: $|f(x) - f(y)| = \lim_{n\to\infty}|f_n(x) - f_n(y)| \leq \lim_{n\to\infty} K|x-y| = K|x-y|$.
+\end{proof}
+
+\begin{thm}[Dirichlet's Kernel Function]
+The function defined by $\lim_{m\to\infty}\left(\lim_{n\to\infty} \cos^{2n}(m!\pi x)\right)$ equals the Dirichlet function:
+\[
+f(x) = \begin{cases} 1 & x \in \mathbb{Q} \\ 0 & x \notin \mathbb{Q} \end{cases}.
+\]
+\end{thm}
+
+\begin{thm}[Uniform Cauchy Criterion]
+    $\{f_n\}$ converges uniformly on $S$ if and only if for every $\epsilon > 0$ there exists $N$ such that $|f_n(x) - f_m(x)| < \epsilon$ for all $m,n > N$ and all $x \in S$.
+\end{thm}
+
+\begin{thm}[Uniform Convergence and Differentiation]
+Let each $f_n$ be differentiable on $(a,b)$ with $f_n' \to g$ uniformly, and suppose $f_n(x_0)$ converges for at least one $x_0 \in (a,b)$. Then $f_n \to f$ uniformly for some $f$, and $f'(x) = g(x)$ for all $x \in (a,b)$.
+\end{thm}
+
+\begin{thm}[Taylor's Formula]
+Let $f$ have $n+1$ derivatives on $(a,b)$ and $x_0 \in (a,b)$. Then for any $y \in (a,b)$: $f(y) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(y-x_0)^k + \frac{f^{(n+1)}(c)}{(n+1)!}(y-x_0)^{n+1}$
+for some $c$ between $x_0$ and $y$. Proved by iterated Rolle's theorem.
+\end{thm}
+
+\begin{thm}[Picard's Theorem]
+    With an initial condition of $y(x_0) = y_0$, then we can construct \textit{Picard Iterates} to approximate the ordinary differential equation solution. This is done with $y_n = y_0 + \int^x_{x_0} F(t, y_{n-1}) dx$. Formally the statement is: \textit{Let I and J be closed, bounded (i.e. compact) intervals, and the complements of I and J be their interiors (the open intervals with the same endpoints). Suppose $F(x,y)$ is continuous on $I \times J$ and Lipschitz in y. That is, there exists an L s.t. for any $x, y_1, y_2$ then there exists a $h > 0$, and a unique differentiable function $f: [x_0 - h, x_0 + h] \to J$, s.t. $f(x_0) = y_0 $ and $f'(x) = F(x, f(x))$.}
+\end{thm}
+
+\begin{ex}[Picard Iterates]
+The Picard iteration for an IVP $y'=F(x,y)$ with $y(x_0)=y_0$ is given by $y_n(x)=y_0+\int_{x_0}^x F(t,y_{n-1}(t))\,dt.$
+For $y'=1+y^2$, $y(0)=0$, this becomes $y_n=\int_0^x (1+y_{n-1}^2)\,dt$. Thus
+$y_1=x$, $y_2=x+\frac13 x^3$, $y_3=x+\frac13 x^3+\frac{2}{15}x^5+\frac{1}{63}x^7$, and
+$y_4=x+\frac13 x^3+\frac{2}{15}x^5+\frac{17}{315}x^7+\cdots$.
+Comparing with $\tan(x)=x+\frac13 x^3+\frac{2}{15}x^5+\frac{17}{315}x^7+\cdots$, the iterates agree with the Taylor expansion up to the computed order.
+\end{ex}
+
+\begin{defn}[M-Test]
+    An infinite series of function, $\sum f_n(x)$ converges uniformly and absolutely on a set $A$ if it satisfies this test. Which if there $\exists M_n$ a sequence of nonnegative constants s.t. $|f_n(x)| \le M_n, \forall x \in A$ and $\forall n$, if the series, $\sum M_n$ is convergent. 
+    
+\end{defn}
+
+
+\subsection{Topology \& Lebesgue Integrability Conditions}
+
+\begin{thm}[Equivalence of Cauchy Sequences]
+Define $(a_n) \sim (b_n)$ if $\lim_{n\to\infty}(a_n - b_n) = 0$.
+Then $\sim$ is an equivalence relation on the set of Cauchy sequences.
+\end{thm}
+
+\begin{ex}[Open Sets]
+These are all examples of open sets. The empty set. Open intervals $(a, b)$, $\forall a, b \in \mathbb{R}, a<b.$ Any union of open sets.
+\end{ex}
+
+\begin{lem}[Finite Intersections]
+    Any finite intersection of open sets is open.
+\end{lem}
+\begin{proof}
+    Consider an example, the compact set, $[0,1]$, this is NOT open. Then the finite intersection $\cap(-\frac{1}{n}, 1+ \frac{1}{n})$, gives the non-open set $[0,1]$.
+\end{proof}
+
+\begin{defn}[Continuity with Topology]
+    Let $f: X \to Y$ be a function mapping one topological space to another. Then $f$ is called \textit{continuous} if $f^{-1} (A) \subset X$ is an open set whenever, $A\subset Y$ is open. In simple terms, a function is continuous if the inverse image of every open set is open.
+\end{defn}
+
+\begin{thm}[Equivalent Definitions of Continuity]
+    Let $f: \mathbb{R} \to \mathbb{R}$ be a real function. Then the following statements are equivalent.
+    \begin{enumerate}
+        \item $f$ is continuous under the $\epsilon-\delta$ definition.
+        \item $f$ is continuous under the open set definition above.
+        \item The inverse image of any closed set in $\mathbb{R}$ is a closed set in $\mathbb{R}$.
+    \end{enumerate}
+\end{thm}
+
+\begin{defn}[Oscillation]
+    There is in fact \textit{one} other way to define continuity, and that is with the concept of oscillation. Let $f: \mathbb{R} \to \mathbb{R}$ be any function, let $S \subset \mathbb{R}$. The \textit{oscillation} of $f$ on $S$ is then denoted as $\omega_f(S) = \sup\{f(S)\} - \inf\{f(S)\}$, or simply $\infty$ if either the supremum or infimum don't exist. At a single point, the oscillation of $f$ is defined to be $\lim_{\epsilon \to 0} \omega_f(S \cap (x - \epsilon, x + \epsilon))$.
+\end{defn}
+
+\begin{thm}[Oscillation Pointwise Continuity]
+    Conveniently, such a definition of oscillation issues us plenty of tools. The most notable of which being, $f(x)$ is continuous at $x_0$, iff it's oscillation is $0$ there.
+\end{thm}
+
+\begin{proof}
+$(\Rightarrow)$ Suppose $f$ is continuous at $x_0$. Given $\epsilon > 0$, choose $\delta > 0$ such that $|x - x_0| < \delta$ implies $|f(x) - f(x_0)| < \epsilon/2$. Then for all $x, y \in B_\delta(x_0)$,
+$|f(x) - f(y)| \leq |f(x) - f(x_0)| + |f(x_0) - f(y)| < \epsilon.$
+Thus $\sup_{B_\delta(x_0)} f - \inf_{B_\delta(x_0)} f \leq \epsilon$, so $\omega_f(x_0) \leq \epsilon$. Since $\epsilon$ was arbitrary and $\omega_f(x_0) \geq 0$, we get $\omega_f(x_0) = 0$.
+
+$(\Leftarrow)$ Suppose $\omega_f(x_0) = 0$. Given $\epsilon > 0$, by definition of the infimum there exists $\delta > 0$ such that $\sup_{B_\delta(x_0)} f - \inf_{B_\delta(x_0)} f < \epsilon$. For any $x \in B_\delta(x_0)$, $|f(x) - f(x_0)| \leq \sup_{B_\delta(x_0)} f - \inf_{B_\delta(x_0)} f < \epsilon.$
+So $f$ is continuous at $x_0$.
+\end{proof}
+
+
+\begin{defn}[Compactness]
+    A subset of a space is \textit{compact} if every cover by open sets has a finite subcover.
+\end{defn}
+
+\begin{thm}[Useful Compactness (Heine--Borel)]
+    The last definition is quite dense and hard to make sense of. So we can apply a theorem to simplify it to what we know, a subset $S \subset \mathbb{R}$ is \textit{compact} iff it's closed and bounded.
+\end{thm}
+
+\begin{defn}[Lebesgue Outer Measure]
+The \textit{Lebesgue outer measure} of a set $E \subset \mathbb{R}$ is
+\[
+m^*(E) = \inf \left\{ \sum_{k=1}^\infty (b_k - a_k) : E \subset \bigcup_{k=1}^\infty (a_k, b_k) \right\},
+\]
+the infimum over all countable coverings of $E$ by open intervals. We say $E$ has \textbf{measure zero} if $m^*(E) = 0$.
+\end{defn}
+
+\begin{lem}[Measure 0] We have three different conditions. (1) Every Countable subset of $\mathbb{R}$ has measure 0. (2) A subset of measure 0 set also has measure 0. (3) Any countable union of measure 0 sets has measure 0.
+\end{lem}
+\begin{proof} We prove this condition-wise
+
+\begin{enumerate} 
+    \item Let $E = \{x_1, x_2, \ldots\}$. Given $\epsilon > 0$, cover $x_k$ by $(x_k - \epsilon/2^{k+1},\, x_k + \epsilon/2^{k+1})$ of length $\epsilon/2^k$. Thus the total length is $\sum_k \epsilon/2^k = \epsilon$.
+    \item If $A \subset E$ and $m^*(E) = 0$, any cover of $E$ also covers $A$, so $m^*(A) \leq m^*(E) = 0$.
+    \item Let $\{E_j\}$ each have measure zero. Given $\epsilon > 0$, cover each $E_j$ by intervals $\{I_{j,k}\}_k$ with $\sum_k |I_{j,k}| < \epsilon/2^j$. The collection $\{I_{j,k}\}_{j,k}$ is countable, covers $\bigcup_j E_j$, and has total length $\sum_j \sum_k |I_{j,k}| < \sum_j \epsilon/2^j = \epsilon$.
+\end{enumerate}
+
+\end{proof}
+
+\begin{thm}[Cantor Intersection]
+    Let $S_1 \supseteq S_2 \supseteq \cdots$ be a decreasing sequence of bounded, closed, nonempty sets. Then $\bigcap_{n=1}^\infty S_n \neq \emptyset$.
+\end{thm}
+
+
+\begin{thm}[Lebesgue Integrability Condition]
+    The function $f : [a,b] \to \mathbb{R}$ is Riemann integrable iff it's bounded and its set of discontinuities has measure 0.
+\end{thm}
+
+
+\begin{thm}
+    Let $f: [a,b] \to [c,d]$ be Riemann integrable, and $g: [c,d] \to \mathbb{R}$. Then $g \circ f$ is integrable. Note: the reverse composition $f \circ g$ need not be integrable.
+\end{thm}
+\begin{proof}
+We use Lebesgue's criterion. A discontinuity of $g \circ f$ at $x$ requires $f$ to be discontinuous at $x$ (since $g$ is continuous everywhere on $[c,d]$), so $D_{g \circ f} \subset D_f$. Since $f \in \mathcal{R}[a,b]$, Lebesgue gives $m^*(D_f) = 0$, and Part (2) of the lemma gives $m^*(D_{g \circ f}) = 0$. Since $g \circ f$ is bounded (as $g$ is continuous on a compact set, hence bounded), Lebesgue's criterion gives $g \circ f \in \mathcal{R}[a,b]$. For the failure of $f \circ g$, a bijection $g$ can rearrange the domain so that $f \circ g$ achieves both its maximum and minimum on every subinterval, forcing $U(P, f \circ g) - L(P, f \circ g) > 0$ for every partition $P$, so $f \circ g \notin \mathcal{R}[a,b]$.
+\end{proof}
+
+
+\subsection*{Examples \& Counterexamples}
+
+\begin{cex}
+Continuous functions may converge pointwise to a discontinuous function:
+$f_n(x)=x^n$ on $[0,1]$ satisfies
+$f_n\to f$, where
+$f(x)=0$ for $x<1$ and $f(1)=1$.
+\end{cex}
+
+\begin{cex}
+A bounded sequence need not converge:
+$x_n=(-1)^n$. A bounded \textit{monotone} sequence must.
+\end{cex}
+
+\begin{cex}
+A Cauchy sequence in $\mathbb Q$ need not converge in $\mathbb Q$:
+$x_n=$ decimal expansion of $\sqrt2$.
+\end{cex}
+
+\begin{cex}
+A convergent series need not converge absolutely:
+$\sum (-1)^n/n$ converges, but $\sum 1/n$ diverges.
+\end{cex}
+
+\begin{cex}
+The ratio test is inconclusive when the limit is $1$:
+both $\sum 1/n$ and $\sum 1/n^2$ satisfy
+$\lim a_{n+1}/a_n=1$, but one diverges and the other converges.
+\end{cex}
+
+\begin{cex}
+Nowhere continuous, but absolute value continuous:
+$f(x)=1$ on $\mathbb Q$ and $f(x)=-1$ on $\mathbb R\setminus\mathbb Q$.
+Then $|f|\equiv1$ is continuous.
+\end{cex}
+
+\begin{cex}[Popcorn Function]
+Continuous at irrationals and discontinuous at rationals $f(x)=1/n$ if $x=m/n\in\mathbb Q$ in lowest terms, and $0$ otherwise.
+\end{cex}
+
+\begin{cex}
+Continuous need not imply uniformly continuous:
+$f(x)=1/x$ on $(0,1)$.
+\end{cex}
+
+\begin{cex}
+Uniform continuity need not imply Lipschitz continuity:
+$f(x)=\sqrt{x}$ on $[0,1]$.
+\end{cex}
+
+\begin{cex}
+General H\"older but not Lipschitz example:
+for $0<\alpha<1$,
+$f(x)=|x|^\alpha$
+is H\"older continuous with exponent $\alpha$, but not Lipschitz near $0$.
+\end{cex}
+
+\begin{cex}
+Products of uniformly continuous functions need not be uniformly continuous:
+$f(x)=x$, $g(x)=\sin x$, but $x\sin x$ is not uniformly continuous on $\mathbb R$.
+\end{cex}
+
+\begin{cex}
+Continuous and bounded on a noncompact domain need not imply extrema:
+$f(x)=\arctan x$ on $\mathbb R$.
+\end{cex}
+\begin{cex}(Volterra-type functions)
+Let $f(x)=x^2\sin(1/x)$, $g(x)=x+x^2\sin(1/x)$, and $h(x)=x^2\sin(1/x^2)$ for $x\ne0$, with all functions defined as $0$ at $x=0$. Then $f$ is differentiable everywhere but $f'$ is discontinuous at $0$, so differentiability does not imply $C^1$. Moreover $g'(0)>0$ but $g$ is not monotone near $0$. Finally $h'$ exists everywhere but is unbounded near $0$.
+\end{cex}
+
+\begin{ex}(Cantor set)
+Start with $[0,1]$ and remove the middle third $(\tfrac13,\tfrac23)$, leaving $[0,\tfrac13]\cup[\tfrac23,1]$. Next remove the middle third of each remaining interval, $(\tfrac19,\tfrac29)$ and $(\tfrac79,\tfrac89)$, and continue indefinitely. The Cantor set is $C=\bigcap_{n=0}^\infty C_n$, where $C_n$ is the set after $n$ steps. It is closed, uncountable, nowhere dense, and has measure $0$, yet contains infinitely many points.
+\end{ex}
+
+\begin{ex}
+(Cantor function AKA Devil's staircase)
+Write $x=0.a_1a_2\cdots_3$ in base $3$, replace all digits after the first $1$ by $0$,
+replace remaining $2$'s by $1$'s, then interpret in base $2$.
+The resulting function $F:[0,1]\to[0,1]$ is continuous, nondecreasing,
+constant on removed middle-thirds intervals, differentiable a.e.\ with $F'=0$ a.e.,
+but $F(1)-F(0)=1$. Hence $F$ is not absolutely continuous.
+\end{ex}
+
+\begin{cex}
+A function may have derivative $0$ almost everywhere and still fail to be constant:
+the Cantor function.
+\end{cex}
+
+\begin{cex}
+Absolute continuity implies uniform continuity, but not conversely:
+the Cantor function is uniformly continuous on $[0,1]$ but not absolutely continuous.
+\end{cex}
+
+\begin{cex}
+Absolutely continuous functions satisfy
+$f(x)-f(a)=\int_a^x f'(t)\,dt$.
+The Cantor function shows this can fail without absolute continuity.
+\end{cex}
+
+\begin{ex}
+(Blancmange function)
+Let $s(x)=\min_{n\in\mathbb Z}|x-n|$ and define
+$B(x)=\sum_{n=0}^\infty s(2^n x)/2^n$.
+Then $B$ is continuous everywhere and nowhere differentiable.
+\end{ex}
+
+\begin{ex}
+(Weierstrass function)
+For suitable $0<a<1$ and odd integer $b$ with $ab>1$,$
+W(x)=\sum_{n=0}^\infty a^n\cos(b^n\pi x)$
+is continuous everywhere and nowhere differentiable.
+\end{ex}
+
+\begin{cex}
+Pointwise convergence need not preserve integrability:
+\[
+f_n(x)=
+\begin{cases}
+n,&0<x<1/n,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+Then $f_n\to0$ pointwise on $[0,1]$, but $\int_0^1 f_n(x)\,dx=1$.
+\end{cex}
+
+\begin{cex}
+Uniform convergence preserves continuity but not differentiability:
+$f_n(x)=\sqrt{x^2+\frac1n}$ converges uniformly to $|x|$,
+but $|x|$ is not differentiable at $0$.
+\end{cex}
+
+\begin{cex}
+A power series may converge at one endpoint and diverge at the other:
+$\sum_{n=1}^\infty \frac{x^n}{n}$
+converges at $x=-1$ but diverges at $x=1$.
+\end{cex}
+\begin{cex}
+A sequence of continuous functions may converge uniformly yet the limit is nowhere differentiable: $f_n(x)=\sqrt{x^2+1/n}$ converges uniformly to $|x|$, which is not differentiable at $0$.
+\end{cex}
+
+\begin{cex}
+A Taylor series may converge everywhere but to the wrong function: $f(x)=e^{-1/x^2}$ (with $f(0)=0$) has all derivatives zero at $0$, so its Maclaurin series is identically $0$ yet $f\not\equiv 0$.
+\end{cex}
+
+\end{document}

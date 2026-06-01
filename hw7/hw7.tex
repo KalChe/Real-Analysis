@@ -1,0 +1,112 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+% The command below writes your name and assignment number in the top right
+% Replace ++your name++ with (surprise!) your name, and ++hw++ with the
+% number of the assignment
+\usepackage{fancyhdr}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\pagestyle{fancy}
+\cfoot{}
+\lhead{Kalyan Cherukuri}
+\rhead{\bf
+Theory of Analysis \\
+Assignment 7}
+% The command below defines a new command for introducing a new problem
+% or solution. Use it when writing out future assignments
+\newcommand{\announce}[1]
+{\vspace\baselineskip{\parindent0in {\bf #1}}}
+\begin{document}
+
+\announce{Problem 1:} (Textbook problem 3.2.10) Let $f$ and $g$ be continuous
+functions from $\mathbf R$ to $\mathbf R$. Further, suppose that $f(r) = g(r)$ for
+every rational number $r$. Prove that $f(x) = g(x)$ for all $x$.
+
+\announce{Solution 1:} 
+By the density property, $\bf Q$ is dense in $\bf R$ (because we can find a rational number such that it is between any such two real numbers), so for any $x \in \bf R$, there exists a sequence of rationals, $r_n \to x$. By the problem statement, we have $f(r_n) = g(r_n), \forall n$. Since, $f$ and $g$ are continuous, we have: $f(x) = \lim_{n \to \infty} f(r_n) = \lim_{n \to \infty} g(r_n) = g(x).$ Thus, we are done. \qed
+
+\announce{Problem 2:} (Textbook problem 3.3.14) Suppose $f:[0,1]\to(0,1)$ is a
+bijection. Prove that $f$ is not continuous.
+
+\announce{Solution 2:} We will do this with a proof by contradiction. Suppose that $f$ is continuous and a bijection. A continuous function on the set $[0,1]$ must have a maximum by the Extreme Value Theorem (EVT), say some maximum value is achieved, such that $f(x_0) = y_0, y_0 \in (0,1)$. But $(0, 1)$ has not maximum. Observe this construction: the result achieved by $\frac{y_0+1}{2} \in (0,1)$, exceeds $y_0$, since $1 > y_0$. So by surjectivity, there must be some input, $x_1$, such that, $f(x_1) = y_1 = \frac{y_0+1}{2} > y_0$, which is a contradiction since we claimed that $y_0$ is the maximal value. Thus, we are done. \qed
+
+\announce{Problem 3:} (Textbook problems 3.3.3, 3.3.4) Let $f(x) = 1/x$. Let $c >
+0$. Prove that $f$ is Lipschitz continuous on $(c, \infty)$ but not on $(0,
+\infty)$.
+
+\announce{Solution 3:} The first observation is to see that $f(a) - f(b) = \frac{a-b}{ab}$, so by application of absolute values, we have $|f(a) - f(b)| = \frac{|a-b|}{ab}$. Note: since the domain is constrained with $c>0$, we don't have to worry about the product of two positive values being negative. On $(c, \infty)$, both $a,b > c$ so $ab > c^2$ this is a useful \textbf{fact}. This gives us a simplification to $|f(a) - f(b)| < \frac{1}{c^2} |a-b|$. This means that $f$ is Lipschitz continuous on $(c, \infty)$. In order to show $f$ isn't Lipschitz on $(0, \infty)$, a useful approach would be to show the lack of existence for a global Lipschitz constant. We will do this with a proof by contradiction, so assume for contradiction's sake that $f$ is Lipschitz on $(0, \infty)$. Then the expression: $|f(a) - f(b)| \le L|a-b|$. Consider the values for $a, b$ such that $a = \frac{1}{n}, b = \frac{1}{2n}$ (if we make these such that it's $n$ or something then it cancels out once we expand the expression for the $|f(a) - f(b)|$), this gives us $f(a) = n, f(b) = 2n$. We do this so that we can get the expression $|f(a) - f(b)| = |n-2n| = n$. While, in the expression $\frac{|a-b|}{ab}$, we solve for the numerator with our $a,b$ values. So we get to $|a-b| = |\frac{1}{n} - \frac{1}{2n}| = \frac{1}{2n}$. Using the ratio from prior in the proof, we have $\frac{|f(a) - f(b)|}{|a-b|} = \frac{n}{\frac{1}{2n}} = n \cdot 2n = 2n^2$. However, notice that as $n \to \infty$, the constant goes to infinity, such that we can take a sufficiently large $n$ in order to exceed the Lipschitz constant. This is a violation of the Lipschitz inequality definition, as the constant would have to tend to infinity. Thus, no Lipschitz constant exists on $(0, \infty)$, and $f$ is not Lipschitz over those values. We are done. \qed
+
+\announce{Problem 4:} Let $f$ be a function on the real numbers. Consider the two
+statements:\\
+\phantom{abc}(1) $\lim_{h \rightarrow 0} |f(x+h) - f(x)| = 0$\\
+\phantom{abc}(2) $\lim_{h \rightarrow 0} |f(x+h) - f(x - h)| = 0$\\
+Prove that: a) (1) is equivalent to the statement ``$f$ is continuous at $x$''; b)
+(1) implies (2); and c) (2) does not imply (1).
+
+\announce{Problem 4:} (a) The first statement is just the a rewritten version of the definition for continuity. Recall that definition, that $f$ is continuous at $x$ iff $\forall \epsilon > 0, \exists \delta > 0$, such that whenever there is a value, $t$, that $|t-x| < \delta$, we have $|f(t) - f(x)| < \epsilon.$ Thus, it seems natural to observe that for a $t = x+h$, that then $|t-x| < \delta$ (note this is equivalent to $|h| < \delta$, by rearrangement of the definition for $t$), and $|f(t) - f(x)| < \epsilon$ is equivalent to $|f(x+h) - f(x)| < \epsilon$, when expanded out. Thus, the limit $\lim_{h \rightarrow 0} |f(x+h) - f(x)| = 0$, alternatively means that for every $\epsilon > 0$, there's a $ \delta >0$ with $|h| < \delta$, therefore $|f(x+h) - f(x)| < \epsilon$, is indicative of $f$ being continuous at $x$. This works both ways so we are thus done. 
+
+(b) Assume that (1) holds as we've proved it. Thus, $\lim_{h \rightarrow 0} |f(x+h) - f(x)| = 0$. For any such $h$, use the triangle inequality to get: $|f(x+h) - f(x-h)| \le |f(x+h) - f(x)| + |f(x) - f(x-h)|$. As $h \to 0$, the first term of the inequality, $|f(x+h) - f(x)| \to 0$ (by our assumption), and the second term ($|f(x) - f(x-h)| \to 0$) goes to 0 as well, because we simply replace $h$ with $-h$. Thus the sum goes to 0, so $\lim_{h \rightarrow 0} |f(x+h) - f(x - h)| = 0$. So (1) does in \textbf{fact} imply (2).
+
+(c) A trivial counterexample would be to fix some point, $x$ (WLOG $x = 0$), define a function:
+\[
+f(x) =
+\begin{cases}
+1 & x = 0, \\
+0 & x \ne 0.
+\end{cases}
+\]
+Conveniently, this function has it such that for any $h \neq 0$, we have $f(h) = f(-h) = 0$. This is useful, as then $\lim _{h \to 0}|f(h) - f(-h)| = 0$. So (2) holds at 0. But we need to show that the limit is 0 for this, $\lim _{h \to 0}|f(h) - f(0)| = 0$. As observed, for every $h \neq 0$, this expression becomes $|f(h) - f(0)| = |0-1| = 1.$ Thus, this implies the limit is $1$, which is $\neq 0$; thus, (2) doesn't imply (1).
+
+\announce{Problem 5:} A limit of continuous functions can become very
+discontinuous! Show that $\lim_{m \rightarrow \infty} (\lim_{n \rightarrow \infty}
+\cos^{2n}(m! \pi x))$ converges to a function on the real numbers. What function
+is it?
+
+\announce{Solution 5:} At first nothing really pops out from this problem. But intuition says to separate the two limits and first deal with the inner limit. So to first analyze, $\lim _{n \to \infty} \cos ^{2n} (m! \pi x)$. Again, nothing really pops out from this, so let's turn it into a simple geometric series, $a = \cos ^{2} (m! \pi x)$. Thus we are taking: $\lim _{n \to \infty} a^n$. This is a basic fact from last homework, and we could do a direct comparison to observe that if $0 \le a < 1$, then as $n \to 0, a^n \to 0$, meanwhile if $a = 1, a^n =1$. We only consider these two cases because $0 \le \cos^2 \theta \le 1$, this is a \textbf{fact}. The natural next question is, when is $a=1$, as we've defined it. Let $\theta = m!\pi x$, then we know that $\cos ^2 \theta = 1$, iff $\cos \theta = \pm 1$. Thus, $\theta = c \pi, c\in \bf Z$. Thus, $m!\pi x = c \pi$, canceling out $\pi$, yields, $m! x = c$, which tells us simply that $m! x \in \bf Z$. So the inner limit becomes 1 solely when $m!x$ is an integer. Now we can take the outer limit:
+\[
+\lim_{m \to \infty}
+\begin{cases}
+1 & \text{if } m!x \in \mathbb{Z}, \\
+0 & \text{otherwise}.
+\end{cases}
+\]
+With the way factorials are defined, they are going to be integers. So we just need to consider $x$. This arises two cases, the first is when $x$ is rational, and one where it is irrational. If $x \in \mathbb{Q}$, write $x=\frac{p}{q}$ in lowest terms. 
+For all $m \ge q$, we have $q \mid m!$, so $m!x \in \mathbb{Z}$. 
+Thus the expression equals $1$ for all sufficiently large $m$, and hence the limit is $1$.
+If $x \notin \mathbb{Q}$, then $m!x$ is irrational for every $m$, so $m!x \notin \mathbb{Z}$. 
+Thus the expression equals $0$ for all $m$, and hence the limit is $0$. Thus we are done, and the function is:
+\[
+f(x)=
+\begin{cases}
+1 & x \in \mathbb{Q}, \\
+0 & x \notin \mathbb{Q}.
+\end{cases}
+\] \qed \\
+
+\announce{Problem 6:} Let $f: [0,1] \rightarrow [0,1]$ be continuous. Assume that for each $y \in [0,1]$ there is at most one $x$ such that $f(x) = y$. Prove that $f$ is monotonic.
+
+\announce{Solution 6:} First, assume that $f$ isn't monotone, we will do a proof by contradiction. This means that there must exist some set of numbers, $x_0 < x_1 < x_2$, such that the function $f$ experiences a local maximum or minimum. So that means that $f(x_0) < f(x_1) > f(x_2)$, which is the maximum, or $f(x_0) > f(x_1) < f(x_2)$ which is the minimum. WLOG, assume $f(x_0) < f(x_1) > f(x_2)$ (the minimum case follows symmetrically). Let some $a = \min{f(x_0), f(x_2)}$, since $f(x_1) > a$, choose a number, $b$, such that $a < b < f(x_1)$. By the intermediate value theorem (IVT), there is some $c_1 \in (x_0, x_1)$ on the interval $[x_0, x_1]$, because we have $f(x_0) \le a < b < f(x_1)$, so $f(c_1) = b$. Similarly, by IVT on $[x_1, x_2]$, since $f(x_2) \le a < b < f(x_1)$, there exists some $c_2 \in (x_1, x_2)$ with $f(c_2) = b$. Since $c_1 \neq c_2$, we have two distinct points mapping to $b$, contradicting the assumption that at most one $x$ satisfies $f(x) = y$ for each $y$. Thus we are done. \qed
+
+\announce{Bonus:} Let $f: [0,1] \rightarrow [0,1]$ be a function with the following
+unusual property: for every $y \in [0,1]$ there are either zero or exactly two
+$x$'s such that $f(x) = y$.\\
+a) Prove that $f$ is not continuous.\\
+b) Construct such a function.\\
+c) Prove that any such function must actually have infinitely many discontinuities.
+
+\announce{Solution Bonus (a):} We will prove this by contradiction. Assume that $f:[0,1]\to[0,1]$ is continuous, and that the conclusion is true, so there are either $0$ or $2$ values of $x$ such that $f(x) = y$. By EVT because of $f$ being continuous on $[0,1]$, it has a maximum value and a minimum value. Let, $x_0, x_1 \in [0,1]$, such that $f(x_0) = m_0, f(x_1) = m_1$, where $m_0$ is the maximum and $m_1$ is the minimum. The maximum value thus cannot have $0$ preimages, since it is attainable, and the problem requires that it has 2 (let the two inputs such that they result in the function being it's maximal value be $x_0, x_0'$). The same is also true for the minimum. Now consider any value $y$ between $m_0$ and $m_1$, then the IVT on $x_0, x_0'$ tells us that $y$ is observed at some point $c$ that is strictly between them. But by IVT on the intervals from $x_0$ out and $x_0$ to $x_1$, $y$ is observed at least one more time on each side, giving $3$ preimages total. This contradicts the assumption of the problem that every value has $0$ or $2$ preimages. Thus, $f$ is not continuous. (The three intervals are $[0, x_0], [x_0, x_0'], [x_0', 1]).$ \qed
+
+\announce{Solution Bonus (b):} Define the function, $f: [0,1] \to [0,1]$ to be some pairing. So like this, for example, WLOG:
+\[
+f(x) =
+\begin{cases}
+x + \frac{1}{2}, & x \in [0, \tfrac{1}{2}), \\
+x - \frac{1}{2}, & x \in [\tfrac{1}{2}, 1].
+\end{cases}
+\]
+In this construction, every $y \in [0,1]$ has exactly two preimages: $y + \frac{1}{2}$ and $y - \frac{1}{2}$, which lie in two disjoint halves of the domain, $[0,1]$, so it must be distinct. The conditions of the problem are thus satisfied, and it is clearly not at $\frac{1}{2}$. Thus this is a construction for such a function. \qed
+
+\end{document}
