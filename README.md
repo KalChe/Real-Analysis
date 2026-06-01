@@ -1,6 +1,15 @@
-# Real Analysis Coursework
-### Theory of Analysis course taught by Dr. Micah Fogel 
+# Real Analysis
+### Theory of Analysis course 
 (hw1)
 (hw2)
 (hw3)
 (hw4)
+(hw5)
+(hw6)
+(hw7)
+(hw8)
+(hw9)
+(hw10)
+(hw11)
+(hw12)
+(final notes)
